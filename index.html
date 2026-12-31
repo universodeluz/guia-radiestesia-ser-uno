@@ -4,37 +4,55 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Guía práctica e ilustrada de radiestesia · Ser Uno</title>
-  <meta name="description" content="Guía práctica e ilustrada de radiestesia para personas, perros, gatos, caballos y aves: efecto ideomotor, familias de péndulos, código personal, Chakra Braquial, Bud Chakras, testigo a distancia y umbral del Ser Uno." />
-  <meta name="theme-color" content="#3A5A40" />
+  <meta name="description" content="Guía práctica e ilustrada de radiestesia para personas, perros, gatos, caballos y aves: efecto ideomotor, familias de péndulos, código personal, Chakra Braquial, Bud Chakras, centros alares, testigo a distancia y umbral del Ser Uno." />
+  <meta name="theme-color" content="#0A1628" />
   <meta property="og:title" content="Guía práctica e ilustrada de radiestesia · Ser Uno" />
   <meta property="og:description" content="Péndulo y mapa energético en personas y animales. Práctica ciega anti-sesgo, bitácora y simuladores." />
   <meta property="og:type" content="website" />
   <style>
     :root {
       --bg: #FAF7F2;
-      --surface: rgba(255, 255, 255, 0.92);
-      --surface-alt: rgba(243, 239, 230, 0.88);
-      --border: rgba(184, 142, 68, 0.35);
+      --bg-2: #F3EFE6;
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-alt: rgba(243, 239, 230, 0.82);
+      --border: rgba(184, 142, 68, 0.32);
+      --border-strong: rgba(184, 142, 68, 0.55);
       --ink: #1F2623;
-      --muted: #58635D;
+      --ink-soft: #3A423D;
+      --muted: #5E6A63;
       --sage: #3A5A40;
-      --sage-soft: rgba(58, 90, 64, 0.14);
+      --sage-soft: rgba(58, 90, 64, 0.12);
       --brass: #B88E44;
+      --brass-bright: #D4AF5F;
       --brass-soft: #F7F1E3;
       --terracotta: #C27A5A;
       --terracotta-soft: #F9ECE6;
-      --radius: 16px;
-      --shadow: 0 10px 26px rgba(15, 23, 30, 0.10);
+      --cyan: #5B7FA6;
+      --radius: 18px;
+      --radius-sm: 12px;
+      --shadow: 0 14px 34px rgba(15, 23, 30, 0.10);
+      --shadow-strong: 0 22px 48px rgba(15, 23, 30, 0.16);
     }
     body.cosmos-mode {
-      --bg: #0D131A;
-      --surface: rgba(17, 26, 36, 0.88);
-      --surface-alt: rgba(23, 35, 48, 0.84);
-      --border: rgba(212, 175, 95, 0.38);
-      --ink: #F2EFE9;
-      --muted: #B6C0C8;
-      --sage-soft: rgba(58, 90, 64, 0.35);
-      --shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+      --bg: #0A1628;
+      --bg-2: #0F1E36;
+      --surface: rgba(16, 28, 46, 0.72);
+      --surface-alt: rgba(22, 36, 58, 0.68);
+      --border: rgba(212, 175, 95, 0.30);
+      --border-strong: rgba(212, 175, 95, 0.55);
+      --ink: #F4F1EA;
+      --ink-soft: #D8DEE6;
+      --muted: #9FB0C0;
+      --sage: #6FA67C;
+      --sage-soft: rgba(111, 166, 124, 0.16);
+      --brass: #D4AF5F;
+      --brass-bright: #F4D89B;
+      --brass-soft: rgba(212, 175, 95, 0.14);
+      --terracotta: #E0896A;
+      --terracotta-soft: rgba(224, 137, 106, 0.14);
+      --cyan: #7FB8D4;
+      --shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+      --shadow-strong: 0 26px 60px rgba(0, 0, 0, 0.55);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -43,52 +61,190 @@
       background: var(--bg);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      line-height: 1.6;
-      transition: background 0.25s ease, color 0.25s ease;
+      font-size: 1.02rem;
+      line-height: 1.65;
+      font-feature-settings: "liga" 1, "kern" 1;
+      transition: background 0.35s ease, color 0.35s ease;
     }
     #cosmos-bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-    header.hero, nav.sticky-nav, main.wrap { position: relative; z-index: 1; }
-    h1, h2, h3, .serif { font-family: Georgia, "Times New Roman", serif; letter-spacing: -0.01em; }
+    header.hero, nav.sticky-nav, main.wrap, footer.site-footer { position: relative; z-index: 1; }
+    h1, h2, h3, .serif { font-family: Georgia, "Times New Roman", serif; letter-spacing: -0.015em; }
+    h2 { font-size: clamp(1.35rem, 2.4vw, 1.75rem); }
+    h3 { font-size: 1.12rem; }
     header.hero {
-      background: linear-gradient(135deg, rgba(39, 61, 43, 0.94) 0%, rgba(58, 90, 64, 0.90) 58%, rgba(109, 93, 59, 0.92) 100%);
+      background:
+        radial-gradient(1200px 400px at 10% -10%, rgba(212, 175, 95, 0.18), transparent 60%),
+        radial-gradient(900px 400px at 90% 0%, rgba(127, 184, 212, 0.14), transparent 60%),
+        linear-gradient(135deg, rgba(30, 50, 40, 0.92) 0%, rgba(38, 62, 48, 0.88) 50%, rgba(70, 60, 40, 0.90) 100%);
       color: #FAF7F2;
-      padding: 3rem 1.5rem 2.4rem;
-      border-bottom: 4px solid var(--brass);
-      backdrop-filter: blur(8px);
+      padding: 2.4rem 1.5rem 2rem;
+      border-bottom: 3px solid var(--brass);
+      backdrop-filter: blur(10px);
     }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
-    .hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 0.85rem; }
-    .eyebrow { display: inline-block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; background: rgba(255, 255, 255, 0.14); padding: 0.34rem 0.78rem; border-radius: 999px; }
-    header.hero h1 { margin: 0 0 0.65rem; font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.15; }
-    header.hero p.lead { max-width: 780px; margin: 0 0 1.4rem; color: rgba(250, 247, 242, 0.92); font-size: 1.04rem; }
-    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.85rem; }
-    .kpi { background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 12px; padding: 0.85rem 1rem; }
-    .kpi strong { display: block; font-size: 1.32rem; color: #F4D89B; }
-    nav.sticky-nav { position: sticky; top: 0; z-index: 40; background: var(--surface); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
-    nav.sticky-nav .wrap { display: flex; gap: 0.45rem; overflow-x: auto; padding-top: 0.65rem; padding-bottom: 0.65rem; }
-    nav.sticky-nav a { text-decoration: none; color: var(--ink); font-size: 0.88rem; padding: 0.42rem 0.78rem; border-radius: 999px; white-space: nowrap; border: 1px solid transparent; }
-    nav.sticky-nav a:hover { background: var(--sage); color: #fff; }
-    main .wrap { padding-top: 2.2rem; padding-bottom: 4rem; display: grid; gap: 2.1rem; }
-    section.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.65rem; box-shadow: var(--shadow); backdrop-filter: blur(10px); }
-    .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem; margin-bottom: 1.25rem; }
-    .sec-head h2 { margin: 0; font-size: 1.52rem; color: var(--sage); }
-    body.cosmos-mode .sec-head h2 { color: #F4D89B; }
-    .sec-tag { font-size: 0.82rem; color: var(--brass); font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; }
+    body.cosmos-mode header.hero {
+      background:
+        radial-gradient(1200px 500px at 15% -20%, rgba(212, 175, 95, 0.22), transparent 60%),
+        radial-gradient(900px 500px at 85% 0%, rgba(127, 184, 212, 0.18), transparent 60%),
+        linear-gradient(135deg, rgba(10, 22, 40, 0.92) 0%, rgba(16, 32, 54, 0.90) 55%, rgba(28, 40, 60, 0.92) 100%);
+    }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 1.25rem; }
+    .hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 0.9rem; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.14em;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 0.4rem 0.85rem; border-radius: 999px;
+      color: #F4D89B;
+    }
+    .eyebrow::before {
+      content: ""; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--brass-bright);
+      box-shadow: 0 0 10px var(--brass-bright);
+    }
+    header.hero h1 {
+      margin: 0 0 0.6rem;
+      font-size: clamp(1.9rem, 4.2vw, 3.1rem);
+      line-height: 1.08;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4D89B 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    header.hero p.lead {
+      max-width: 760px; margin: 0 0 1.5rem;
+      color: rgba(244, 241, 234, 0.86);
+      font-size: 1.05rem;
+    }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.85rem; }
+    .kpi {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 0.9rem 1rem;
+      backdrop-filter: blur(8px);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .kpi:hover { transform: translateY(-2px); border-color: var(--brass-bright); }
+    .kpi strong { display: block; font-size: 1.35rem; color: var(--brass-bright); font-family: Georgia, serif; }
+    .kpi span { font-size: 0.85rem; color: rgba(244, 241, 234, 0.78); }
+    nav.sticky-nav {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav.sticky-nav .wrap {
+      display: flex; gap: 0.3rem; overflow-x: auto;
+      padding-top: 0.55rem; padding-bottom: 0.55rem;
+      scrollbar-width: thin;
+    }
+    nav.sticky-nav a {
+      text-decoration: none; color: var(--ink-soft);
+      font-size: 0.85rem; font-weight: 500;
+      padding: 0.45rem 0.85rem; border-radius: 999px;
+      white-space: nowrap; border: 1px solid transparent;
+      transition: all 0.18s ease;
+    }
+    nav.sticky-nav a:hover { background: var(--sage-soft); color: var(--ink); }
+    nav.sticky-nav a.active { background: var(--sage); color: #fff; border-color: var(--brass-bright); }
+    main .wrap { padding-top: 2rem; padding-bottom: 3rem; display: grid; gap: 1.8rem; }
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.7rem;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    section.card.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      section.card { opacity: 1; transform: none; transition: none; }
+    }
+    .sec-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+      gap: 0.5rem; border-bottom: 1px solid var(--border);
+      padding-bottom: 0.85rem; margin-bottom: 1.3rem;
+    }
+    .sec-head h2 { margin: 0; color: var(--sage); }
+    body.cosmos-mode .sec-head h2 { color: var(--brass-bright); }
+    .sec-tag {
+      font-size: 0.76rem; color: var(--brass); font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.10em;
+      padding: 0.28rem 0.7rem; border-radius: 999px;
+      background: var(--brass-soft); border: 1px solid var(--border);
+    }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
-    .box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem; backdrop-filter: blur(10px); }
-    .callout-ser-uno { background: linear-gradient(135deg, rgba(245, 241, 230, 0.92) 0%, rgba(235, 241, 236, 0.92) 100%); border: 1px solid rgba(184, 142, 68, 0.5); border-left: 5px solid var(--brass); border-radius: 14px; padding: 1.25rem; }
-    body.cosmos-mode .callout-ser-uno { background: linear-gradient(135deg, rgba(24, 36, 48, 0.92) 0%, rgba(34, 49, 44, 0.92) 100%); color: #F2EFE9; }
-    .nota-etica { background: var(--terracotta-soft); border-left: 4px solid var(--terracotta); padding: 0.85rem 1rem; border-radius: 8px; font-size: 0.92rem; color: #4D3024; margin-top: 1rem; }
-    body.cosmos-mode .nota-etica { background: rgba(194, 122, 90, 0.18); color: #F5DDD2; }
+    .box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.1rem;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .box:hover { border-color: var(--border-strong); }
+    .callout-ser-uno {
+      background: linear-gradient(135deg, rgba(245, 241, 230, 0.92) 0%, rgba(235, 241, 236, 0.92) 100%);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--brass);
+      border-radius: 14px; padding: 1.3rem;
+    }
+    body.cosmos-mode .callout-ser-uno {
+      background: linear-gradient(135deg, rgba(20, 34, 54, 0.78) 0%, rgba(24, 40, 48, 0.78) 100%);
+      color: var(--ink);
+    }
+    .precept {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--brass);
+      border-radius: 12px; padding: 1rem;
+      display: flex; flex-direction: column; gap: 0.4rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .precept:hover { transform: translateY(-2px); border-color: var(--brass-bright); }
+    .precept .icon {
+      width: 34px; height: 34px; border-radius: 10px;
+      display: grid; place-items: center;
+      background: var(--brass-soft); color: var(--brass);
+    }
+    .precept strong { font-size: 1.02rem; }
+    .precept p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+    .nota-etica {
+      background: var(--terracotta-soft);
+      border-left: 4px solid var(--terracotta);
+      padding: 0.9rem 1.1rem; border-radius: 10px;
+      font-size: 0.9rem; color: var(--ink-soft); margin-top: 1rem;
+    }
+    body.cosmos-mode .nota-etica { color: #F5DDD2; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.7rem 0; align-items: center; }
-    button { cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--ink); padding: 0.52rem 0.88rem; border-radius: 10px; font-size: 0.88rem; font-weight: 500; transition: all 0.18s ease; }
-    button:hover { border-color: var(--sage); background: var(--sage-soft); }
+    button {
+      cursor: pointer; border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink);
+      padding: 0.55rem 0.95rem; border-radius: 10px;
+      font-size: 0.88rem; font-weight: 600;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+    button:hover { border-color: var(--brass); background: var(--brass-soft); transform: translateY(-1px); }
+    button:focus-visible { outline: 2px solid var(--brass-bright); outline-offset: 2px; }
     button.primary { background: var(--sage); color: #fff; border-color: var(--sage); }
-    button.brass { background: var(--brass); color: #fff; border-color: var(--brass); }
-    button.active-pill { background: var(--sage); color: #fff; border-color: #D4AF5F; }
-    body.cosmos-mode button.active-pill { background: #B88E44; color: #10161D; border-color: #F4D89B; font-weight: 600; }
-    .stage-stage { display: grid; grid-template-columns: 1fr 260px; gap: 1rem; align-items: center; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 14px; padding: 1rem; }
+    button.primary:hover { background: #2f4a34; border-color: var(--brass-bright); }
+    button.brass { background: var(--brass); color: #1a1408; border-color: var(--brass); }
+    button.brass:hover { background: var(--brass-bright); }
+    button.ghost { background: transparent; border-color: transparent; color: var(--muted); }
+    button.ghost:hover { background: var(--sage-soft); color: var(--ink); }
+    button.active-pill { background: var(--sage); color: #fff; border-color: var(--brass-bright); box-shadow: 0 0 0 2px var(--sage-soft); }
+    body.cosmos-mode button.active-pill { background: var(--brass); color: #0A1628; border-color: var(--brass-bright); font-weight: 700; }
+    .stage-stage {
+      display: grid; grid-template-columns: 1fr 260px; gap: 1rem; align-items: center;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1rem;
+    }
     @media (max-width: 780px) { .stage-stage { grid-template-columns: 1fr; } }
     .pendulum-pivot { transform-origin: 150px 36px; transition: transform 0.25s ease; }
     .swing-cw { animation: swingCW 2.2s ease-in-out infinite; }
@@ -99,31 +255,109 @@
     @keyframes swingEllipse { 0%, 100% { transform: rotate(-9deg) scaleX(1.04); } 50% { transform: rotate(9deg) scaleX(0.96); } }
     @media (prefers-reduced-motion: reduce) { .swing-cw, .swing-ccw, .swing-ellipse { animation: none !important; } }
     table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-    th, td { border: 1px solid var(--border); padding: 0.65rem 0.75rem; text-align: left; vertical-align: top; }
-    th { background: var(--sage-soft); color: var(--sage); }
-    body.cosmos-mode th { color: #F4D89B; }
-    .checklist-item { display: flex; gap: 0.65rem; align-items: flex-start; padding: 0.6rem 0.75rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); margin-bottom: 0.5rem; }
-    .checklist-item input { margin-top: 0.25rem; accent-color: var(--sage); }
-    .chakra-strip { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.85rem 0; }
-    .chakra-pill { padding: 0.45rem 0.72rem; border-radius: 999px; font-size: 0.84rem; background: var(--surface); color: var(--ink); border: 1px solid var(--border); box-shadow: 0 2px 10px rgba(8, 12, 18, 0.08); }
-    .chakra-pill.active { background: var(--sage); color: #FAF7F2; border-color: #D4AF5F; }
-    body.cosmos-mode .chakra-pill.active { background: #B88E44; color: #10161D; border-color: #F4D89B; font-weight: 600; }
-    #chakraDetail { position: relative; background: var(--surface); border: 1px solid rgba(184, 142, 68, 0.5); box-shadow: 0 12px 28px rgba(8, 12, 18, 0.16); }
-    .chakra-braquial, [data-chakra="braquial"] { border-color: #D4AF5F !important; box-shadow: 0 0 0 1px rgba(212, 175, 95, 0.48), 0 12px 30px rgba(184, 142, 68, 0.24); }
-    .bud-chakras, [data-chakra="bud"] { border-color: #6B9E78 !important; box-shadow: 0 0 0 1px rgba(107, 158, 120, 0.45), 0 10px 24px rgba(24, 48, 36, 0.20); }
-    body.cosmos-mode .chakra-braquial::before, body.cosmos-mode [data-chakra="braquial"]::before { content: "8.º Centro · Puente del vínculo"; display: inline-block; margin-bottom: 0.45rem; padding: 0.18rem 0.55rem; border-radius: 999px; font-size: 0.75rem; letter-spacing: 0.04em; background: rgba(212, 175, 95, 0.2); color: #F4D89B; border: 1px solid rgba(212, 175, 95, 0.5); }
-    body.cosmos-mode .bud-chakras::before, body.cosmos-mode [data-chakra="bud"]::before { content: "Bud Chakras · Testigo 5–15 cm"; display: inline-block; margin-bottom: 0.45rem; padding: 0.18rem 0.55rem; border-radius: 999px; font-size: 0.75rem; letter-spacing: 0.04em; background: rgba(107, 158, 120, 0.22); color: #BCE0C6; border: 1px solid rgba(107, 158, 120, 0.5); }
-    .log-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin-bottom: 0.65rem; padding: 0.55rem 0.7rem; border-radius: 12px; background: var(--surface-alt); border: 1px solid rgba(184, 142, 68, 0.38); backdrop-filter: blur(10px); }
-    .log-filter-btn { padding: 0.36rem 0.72rem; border-radius: 999px; font-size: 0.83rem; }
-    .log-filter-btn.active { background: var(--sage); color: #FAF7F2; border-color: #D4AF5F; }
-    body.cosmos-mode .log-filter-btn.active { background: #B88E44; color: #10161D; border-color: #F4D89B; font-weight: 600; }
-    .log-filter-count { margin-left: auto; font-size: 0.8rem; color: var(--muted); font-weight: 600; }
-    .log-box { background: rgba(13, 20, 28, 0.94); color: #F2EFE9; border: 1px solid rgba(212, 175, 95, 0.4); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 14px 32px rgba(0, 0, 0, 0.28); backdrop-filter: blur(12px); border-radius: 12px; padding: 0.95rem 1rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.84rem; max-height: 260px; overflow: auto; white-space: pre-wrap; }
-    .blind-badge { display: inline-block; padding: 0.25rem 0.65rem; border-radius: 999px; background: var(--brass-soft); color: #6B4E16; font-weight: 600; font-size: 0.82rem; }
-    .noscript-msg { background: #FFF3CD; color: #664D03; border: 1px solid #FFECB5; padding: 0.85rem 1rem; border-radius: 10px; margin: 1rem auto; max-width: 1120px; font-size: 0.92rem; }
+    th, td { border: 1px solid var(--border); padding: 0.7rem 0.8rem; text-align: left; vertical-align: top; }
+    th { background: var(--sage-soft); color: var(--sage); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    body.cosmos-mode th { color: var(--brass-bright); }
+    tbody tr:nth-child(even) { background: rgba(184, 142, 68, 0.04); }
+    tbody tr:hover { background: var(--brass-soft); }
+    .checklist-item {
+      display: flex; gap: 0.65rem; align-items: flex-start;
+      padding: 0.65rem 0.8rem; border: 1px solid var(--border);
+      border-radius: 10px; background: var(--surface);
+      margin-bottom: 0.5rem; transition: border-color 0.18s ease;
+    }
+    .checklist-item:hover { border-color: var(--brass); }
+    .checklist-item input { margin-top: 0.25rem; accent-color: var(--sage); width: 16px; height: 16px; }
+    .checklist-item input:checked + span { color: var(--muted); text-decoration: line-through; }
+    .chakra-strip { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.9rem 0; }
+    .chakra-pill {
+      padding: 0.45rem 0.8rem; border-radius: 999px;
+      font-size: 0.84rem; background: var(--surface);
+      color: var(--ink); border: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(8, 12, 18, 0.08);
+      transition: all 0.18s ease;
+    }
+    .chakra-pill:hover { border-color: var(--brass); transform: translateY(-1px); }
+    .chakra-pill.active { background: var(--sage); color: #FAF7F2; border-color: var(--brass-bright); }
+    body.cosmos-mode .chakra-pill.active { background: var(--brass); color: #0A1628; border-color: var(--brass-bright); font-weight: 700; }
+    #chakraDetail {
+      position: relative; background: var(--surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius-sm); padding: 1.2rem;
+    }
+    .chakra-braquial, [data-chakra="braquial"] {
+      border-color: var(--brass-bright) !important;
+      box-shadow: 0 0 0 1px rgba(212,175,95,0.48), var(--shadow-strong);
+    }
+    .bud-chakras, [data-chakra="bud"] {
+      border-color: #6B9E78 !important;
+      box-shadow: 0 0 0 1px rgba(107,158,120,0.45), var(--shadow-strong);
+    }
+    #chakraMapWrap {
+      background: linear-gradient(180deg, rgba(10, 22, 40, 0.85) 0%, rgba(16, 32, 54, 0.85) 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px; padding: 0.6rem;
+      position: relative; overflow: hidden;
+    }
+    body:not(.cosmos-mode) #chakraMapWrap {
+      background: linear-gradient(180deg, #FBF8F1 0%, #F3EFE6 100%);
+    }
+    #chakraMapWrap::before {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(400px 200px at 50% 20%, rgba(212,175,95,0.10), transparent 70%);
+      pointer-events: none;
+    }
     .chakra-point { cursor: pointer; outline: none; }
-    .chakra-point:focus-visible circle:nth-child(2) { stroke: #F4D89B; stroke-width: 3; }
-    #chakraMap text { pointer-events: none; }
+    .chakra-point circle { transition: r 0.2s ease, filter 0.2s ease; }
+    .chakra-point:hover circle:nth-child(2) { filter: drop-shadow(0 0 8px currentColor); }
+    .chakra-point:focus-visible circle:nth-child(2) { stroke: var(--brass-bright); stroke-width: 3; }
+    #chakraMap text { pointer-events: none; font-weight: 600; }
+    .legend { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 0.8rem; font-size: 0.8rem; }
+    .legend span { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--ink-soft); }
+    .legend i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+    .log-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem;
+      margin-bottom: 0.7rem; padding: 0.6rem 0.75rem;
+      border-radius: 12px; background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+    .log-filter-btn { padding: 0.36rem 0.75rem; border-radius: 999px; font-size: 0.82rem; }
+    .log-filter-btn.active { background: var(--sage); color: #FAF7F2; border-color: var(--brass-bright); }
+    body.cosmos-mode .log-filter-btn.active { background: var(--brass); color: #0A1628; border-color: var(--brass-bright); }
+    .log-filter-count { margin-left: auto; font-size: 0.8rem; color: var(--muted); font-weight: 700; }
+    .log-box {
+      background: rgba(8, 16, 30, 0.92);
+      color: #E8EEF6;
+      border: 1px solid rgba(212, 175, 95, 0.35);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 14px 32px rgba(0,0,0,0.30);
+      border-radius: 12px; padding: 1rem 1.1rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem; max-height: 260px; overflow: auto;
+      white-space: pre-wrap;
+    }
+    .blind-badge {
+      display: inline-block; padding: 0.28rem 0.7rem; border-radius: 999px;
+      background: var(--brass-soft); color: var(--brass);
+      border: 1px solid var(--border-strong);
+      font-weight: 700; font-size: 0.82rem;
+    }
+    .noscript-msg {
+      background: #FFF3CD; color: #664D03; border: 1px solid #FFECB5;
+      padding: 0.9rem 1.1rem; border-radius: 10px;
+      margin: 1rem auto; max-width: 1140px; font-size: 0.92rem;
+    }
+    footer.site-footer {
+      background: var(--surface); border-top: 1px solid var(--border);
+      padding: 1.6rem 1.25rem; margin-top: 1rem;
+      backdrop-filter: blur(10px);
+    }
+    footer.site-footer .wrap {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 1rem; font-size: 0.86rem; color: var(--muted);
+    }
+    footer.site-footer a { color: var(--brass); text-decoration: none; }
+    footer.site-footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body class="cosmos-mode">
@@ -137,7 +371,7 @@
   <header class="hero">
     <div class="wrap">
       <div class="hero-top">
-        <span class="eyebrow">Radiestesia · Personas y Animales · Ser Uno (Sin Reiki)</span>
+        <span class="eyebrow">Radiestesia · Personas y Animales · Ser Uno</span>
         <button type="button" id="toggleCosmosBtn" onclick="toggleCosmosMode()">Cambiar a Pergamino Claro</button>
       </div>
       <h1>Guía práctica e ilustrada de radiestesia</h1>
@@ -145,10 +379,10 @@
         El péndulo y el mapa energético en personas, perros, gatos, caballos y aves: micromovimientos ideomotores, selección y cuidado de materiales, código personal, punto neutro, Chakra Braquial, Bud Chakras, centros alares, testigo a distancia y umbral del Ser Uno.
       </p>
       <div class="kpis">
-        <div class="kpi"><strong>3 familias</strong>Madera, metal y mineral natural</div>
-        <div class="kpi"><strong>5–15 cm</strong>Distancia de lectura o testigo</div>
-        <div class="kpi"><strong>7 verticales</strong>Eje humano (raíz → corona)</div>
-        <div class="kpi"><strong>6 especies</strong>Persona, perro, gato, caballo, ave, testigo</div>
+        <div class="kpi"><strong>3 familias</strong><span>Madera, metal y mineral natural</span></div>
+        <div class="kpi"><strong>5–15 cm</strong><span>Distancia de lectura o testigo</span></div>
+        <div class="kpi"><strong>7 verticales</strong><span>Eje humano (raíz → corona)</span></div>
+        <div class="kpi"><strong>6 especies</strong><span>Persona, perro, gato, caballo, ave, testigo</span></div>
       </div>
     </div>
   </header>
@@ -167,7 +401,6 @@
   </nav>
 
   <main class="wrap">
-    <!-- 00 SER UNO -->
     <section id="ser-uno" class="card">
       <div class="sec-head">
         <h2>00 · Umbral del Ser Uno y práctica ciega</h2>
@@ -176,25 +409,36 @@
       <div class="callout-ser-uno">
         <h3 style="margin-top:0;">Los tres preceptos convergentes en el Ser despierto</h3>
         <div class="grid-3">
-          <div class="box"><strong>Conocimiento</strong><br />Comprender las leyes de la observación sin forzar el resultado.</div>
-          <div class="box"><strong>Entendimiento</strong><br />Leer el contexto, el entorno y el vínculo antes de concluir.</div>
-          <div class="box"><strong>Amor</strong><br />Neutralidad afectiva y respeto absoluto al espacio vital humano y animal.</div>
+          <div class="precept">
+            <div class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 L4 7 L4 17 L12 22 L20 17 L20 7 Z"/><path d="M12 8 L12 16"/></svg></div>
+            <strong>Conocimiento</strong>
+            <p>Comprender las leyes de la observación sin forzar el resultado.</p>
+          </div>
+          <div class="precept">
+            <div class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3 A9 9 0 0 1 12 21"/></svg></div>
+            <strong>Entendimiento</strong>
+            <p>Leer el contexto, el entorno y el vínculo antes de concluir.</p>
+          </div>
+          <div class="precept">
+            <div class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21 C 5 15 3 11 3 8 A5 5 0 0 1 12 6 A5 5 0 0 1 21 8 C 21 11 19 15 12 21 Z"/></svg></div>
+            <strong>Amor</strong>
+            <p>Neutralidad afectiva y respeto absoluto al espacio vital humano y animal.</p>
+          </div>
         </div>
         <div class="btn-row" style="margin-top:1rem;">
           <button type="button" id="marcoBinarioBtn" class="active-pill" onclick="setMarco('binario')">Marco Operativo (Sí / No / Neutro)</button>
           <button type="button" id="marcoNoDualBtn" onclick="setMarco('nodual')">Marco No Dual · Ser Uno (Flujo / Fricción / Silencio)</button>
         </div>
-        <p id="marcoDesc" style="margin:0.4rem 0 0; font-size:0.93rem;">
+        <p id="marcoDesc" style="margin:0.4rem 0 0; font-size:0.92rem;">
           Marco activo: <strong>Operativo</strong> — útil para preguntas cerradas verificables y registro de consistencia.
         </p>
       </div>
-
-      <div class="box" style="margin-top:1.15rem;">
+      <div class="box" style="margin-top:1.2rem;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
           <h3 style="margin:0;">Entrenador de práctica ciega (anti-sesgo ideomotor)</h3>
           <span class="blind-badge" id="blindScore" aria-live="polite">Aciertos: 0 / 0</span>
         </div>
-        <p style="margin:0.4rem 0 0.75rem; font-size:0.92rem; color:var(--muted);">
+        <p style="margin:0.4rem 0 0.8rem; font-size:0.9rem; color:var(--muted);">
           Elige una respuesta objetivo en secreto, observa tu péndulo (o simula) y registra tu observación. La coincidencia se calcula al revelar.
         </p>
         <div class="btn-row" id="blindPickRow">
@@ -203,20 +447,19 @@
           <button type="button" data-blind-pick="Neutro / Silencio" onclick="blindPick(this.dataset.blindPick)">Elegir Neutro / Silencio</button>
         </div>
         <div class="btn-row" id="blindObserveRow" hidden>
-          <span style="font-size:0.88rem; color:var(--muted);">Observación registrada:</span>
+          <span style="font-size:0.86rem; color:var(--muted);">Observación registrada:</span>
           <button type="button" class="active-pill" data-blind-obs="Sí / Flujo" onclick="blindObserve(this.dataset.blindObs)">Sí / Flujo</button>
           <button type="button" data-blind-obs="No / Fricción" onclick="blindObserve(this.dataset.blindObs)">No / Fricción</button>
           <button type="button" data-blind-obs="Neutro / Silencio" onclick="blindObserve(this.dataset.blindObs)">Neutro / Silencio</button>
         </div>
         <div class="btn-row">
           <button type="button" class="primary" onclick="blindReveal()">Revelar y registrar</button>
-          <button type="button" onclick="blindReset()">Reiniciar contador</button>
+          <button type="button" class="ghost" onclick="blindReset()">Reiniciar contador</button>
         </div>
-        <p id="blindStatus" aria-live="polite" style="margin:0.35rem 0 0; font-size:0.92rem;">Estado: selecciona un objetivo oculto.</p>
+        <p id="blindStatus" aria-live="polite" style="margin:0.35rem 0 0; font-size:0.9rem;">Estado: selecciona un objetivo oculto.</p>
       </div>
     </section>
 
-    <!-- 01 CIENCIA -->
     <section id="ciencia" class="card">
       <div class="sec-head">
         <h2>01 · Ciencia y fundamentos</h2>
@@ -228,30 +471,29 @@
             Acuñada en 1930 por Alexis Bouly (<em>radium</em> + <em>aisthesis</em>) y sistematizada en el siglo XX por Antoine Mermet —tras los antecedentes de Georgius Agrícola en <em>De re metallica</em> (1556)—, la radiestesia emplea un peso suspendido que amplifica micromovimientos neuromusculares involuntarios (<strong>efecto ideomotor</strong>).
           </p>
           <div class="grid-2">
-            <div class="box"><strong>1. Subconsciente</strong><br />Microseñales y memoria implícita.</div>
-            <div class="box"><strong>2. Ideomotor</strong><br />Impulsos musculares finos sin esfuerzo.</div>
-            <div class="box"><strong>3. Amplificación</strong><br />Cadena como palanca de lectura.</div>
-            <div class="box"><strong>4. Resonancia</strong><br />Escalas, biómetros y testigos.</div>
+            <div class="box"><strong>1. Subconsciente</strong><br /><span style="color:var(--muted); font-size:0.9rem;">Microseñales y memoria implícita.</span></div>
+            <div class="box"><strong>2. Ideomotor</strong><br /><span style="color:var(--muted); font-size:0.9rem;">Impulsos musculares finos sin esfuerzo.</span></div>
+            <div class="box"><strong>3. Amplificación</strong><br /><span style="color:var(--muted); font-size:0.9rem;">Cadena como palanca de lectura.</span></div>
+            <div class="box"><strong>4. Resonancia</strong><br /><span style="color:var(--muted); font-size:0.9rem;">Escalas, biómetros y testigos.</span></div>
           </div>
         </div>
         <div class="box">
           <h3 style="margin-top:0;">Simulador de micromovimiento</h3>
           <label for="microSlider">Desplazamiento en dedos: <strong id="microVal" aria-live="polite">0.8 mm</strong></label>
-          <input id="microSlider" type="range" min="0.2" max="2.5" step="0.1" value="0.8" style="width:100%;" oninput="updateMicro()" />
+          <input id="microSlider" type="range" min="0.2" max="2.5" step="0.1" value="0.8" style="width:100%; accent-color: var(--brass);" oninput="updateMicro()" />
           <p style="margin:0.5rem 0 0;">Recorrido estimado en la punta (cadena 16 cm): <strong id="tipVal" aria-live="polite">32.0 mm</strong></p>
           <div class="btn-row" id="postureRow">
-            <button type="button" data-posture="libre" onclick="setPostureSim('libre')" class="active-pill" id="simLibreBtn">Mano libre (óptimo)</button>
-            <button type="button" data-posture="codo" onclick="setPostureSim('codo')" id="simCodoBtn">Codo apoyado (bloqueo)</button>
-            <button type="button" data-posture="sesgo" onclick="setPostureSim('sesgo')" id="simSesgoBtn">Expectativa consciente</button>
+            <button type="button" data-posture="libre" onclick="setPostureSim('libre')" class="active-pill">Mano libre (óptimo)</button>
+            <button type="button" data-posture="codo" onclick="setPostureSim('codo')">Codo apoyado (bloqueo)</button>
+            <button type="button" data-posture="sesgo" onclick="setPostureSim('sesgo')">Expectativa consciente</button>
           </div>
-          <p id="simNote" aria-live="polite" style="font-size:0.9rem; color:var(--muted); margin:0.25rem 0 0;">
+          <p id="simNote" aria-live="polite" style="font-size:0.88rem; color:var(--muted); margin:0.25rem 0 0;">
             Sin rigidez en codo ni muñeca; la oscilación conserva nitidez.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- 02 FAMILIAS -->
     <section id="familias" class="card">
       <div class="sec-head">
         <h2>02 · Familias, selección e higiene</h2>
@@ -266,7 +508,7 @@
       <div class="box" id="familyDetail" aria-live="polite" style="margin-bottom:1rem;"></div>
       <div style="overflow-x:auto;">
         <table>
-          <caption style="caption-side:top; text-align:left; padding:0.5rem 0; font-size:0.85rem; color:var(--muted);">
+          <caption style="caption-side:top; text-align:left; padding:0.5rem 0; font-size:0.84rem; color:var(--muted);">
             Comparativa de familias de péndulo: respuesta, limpieza segura y precaución clave.
           </caption>
           <thead>
@@ -287,18 +529,17 @@
       </div>
     </section>
 
-    <!-- 03 POSTURA -->
     <section id="postura" class="card">
       <div class="sec-head">
-        <h2>03 · Postura, preparación y cierre (sin Reiki)</h2>
+        <h2>03 · Postura, preparación y cierre</h2>
         <span class="sec-tag">Checklist persistente</span>
       </div>
       <div class="grid-2">
         <div>
           <div id="checklistContainer"></div>
           <div class="btn-row">
-            <button type="button" onclick="resetChecklist()">Reiniciar lista</button>
-            <span id="checklistCount" aria-live="polite" style="align-self:center; font-size:0.9rem; color:var(--brass); font-weight:600;">0 / 6 listos</span>
+            <button type="button" class="ghost" onclick="resetChecklist()">Reiniciar lista</button>
+            <span id="checklistCount" aria-live="polite" style="align-self:center; font-size:0.9rem; color:var(--brass); font-weight:700;">0 / 6 listos</span>
           </div>
         </div>
         <div class="box">
@@ -310,7 +551,6 @@
       </div>
     </section>
 
-    <!-- 04 CODIGO -->
     <section id="codigo" class="card">
       <div class="sec-head">
         <h2>04 · Código personal y simulador</h2>
@@ -322,9 +562,9 @@
             <button type="button" class="primary" onclick="setPendulum('cw')">Simular Sí / Flujo (↻)</button>
             <button type="button" onclick="setPendulum('ccw')">Simular No / Fricción (↺)</button>
             <button type="button" class="brass" onclick="setPendulum('ellipse')">Tal vez / Elipse</button>
-            <button type="button" onclick="setPendulum('neutral')">Punto Neutro (0)</button>
+            <button type="button" class="ghost" onclick="setPendulum('neutral')">Punto Neutro (0)</button>
           </div>
-          <p id="pendulumReadout" aria-live="polite" style="margin:0.4rem 0 0; font-weight:600; color:var(--brass);">
+          <p id="pendulumReadout" aria-live="polite" style="margin:0.4rem 0 0; font-weight:700; color:var(--brass);">
             Estado actual: Punto Neutro — estabiliza antes de formular la siguiente pregunta.
           </p>
           <div class="btn-row">
@@ -334,36 +574,33 @@
         </div>
         <svg viewBox="0 0 300 240" width="100%" height="210" role="img" aria-label="Simulador de péndulo">
           <title>Simulador de péndulo</title>
-          <circle cx="150" cy="36" r="6" fill="#3A5A40" />
+          <circle cx="150" cy="36" r="6" fill="#D4AF5F" />
           <ellipse cx="150" cy="186" rx="68" ry="20" fill="none" stroke="#B88E44" stroke-dasharray="5 5" />
           <g id="pendulumGroup" class="pendulum-pivot">
-            <line x1="150" y1="36" x2="150" y2="165" stroke="#8C979D" stroke-width="2.5" />
-            <polygon points="150,206 135,165 165,165" fill="#B88E44" stroke="#3A5A40" stroke-width="1.5" />
+            <line x1="150" y1="36" x2="150" y2="165" stroke="#9FB0C0" stroke-width="2.5" />
+            <polygon points="150,206 135,165 165,165" fill="#D4AF5F" stroke="#3A5A40" stroke-width="1.5" />
           </g>
         </svg>
       </div>
     </section>
 
-    <!-- 05 PREGUNTAS -->
     <section id="preguntas" class="card">
       <div class="sec-head">
         <h2>05 · Precisión en las preguntas</h2>
         <span class="sec-tag">Cerradas · Sin «o»</span>
       </div>
       <div class="grid-3">
-        <div class="box"><strong>Evitar</strong><br />«¿Está abierto o cerrado el chakra raíz?»</div>
-        <div class="box"><strong>Adecuada</strong><br />«¿Está abierto en este momento el chakra raíz de [nombre]?»</div>
-        <div class="box"><strong>En animales</strong><br />«¿Requiere pausa de observación el Chakra Braquial de mi perro hoy?»</div>
+        <div class="box"><strong style="color:var(--terracotta);">Evitar</strong><br />«¿Está abierto o cerrado el chakra raíz?»</div>
+        <div class="box"><strong style="color:var(--sage);">Adecuada</strong><br />«¿Está abierto en este momento el chakra raíz de [nombre]?»</div>
+        <div class="box"><strong style="color:var(--brass);">En animales</strong><br />«¿Requiere pausa de observación el Chakra Braquial de mi perro hoy?»</div>
       </div>
     </section>
 
-    <!-- 06 CHAKRAS Y ANIMALES -->
     <section id="chakras" class="card">
       <div class="sec-head">
         <h2>06 · Chakras comparados · Personas y Animales</h2>
         <span class="sec-tag">Vertical · Horizontal · Braquial · Bud · Alar</span>
       </div>
-
       <div class="btn-row" id="speciesTabs" role="tablist" aria-label="Seleccionar especie">
         <button type="button" role="tab" aria-selected="true" class="active-pill" data-species="Persona" onclick="setSubject('Persona', this)">Persona</button>
         <button type="button" role="tab" aria-selected="false" data-species="Perro" onclick="setSubject('Perro', this)">Perro</button>
@@ -372,56 +609,51 @@
         <button type="button" role="tab" aria-selected="false" data-species="Ave" onclick="setSubject('Ave', this)">Ave</button>
         <button type="button" role="tab" aria-selected="false" data-species="Testigo" onclick="setSubject('Testigo', this)">Testigo a distancia</button>
       </div>
-
       <div class="grid-2" style="align-items:start;">
         <div class="box" style="padding:1rem;">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.5rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.6rem;">
             <h3 style="margin:0;">Mapa de ubicación</h3>
             <span id="mapSpeciesLabel" class="blind-badge" aria-live="polite">Persona</span>
           </div>
-          <div id="chakraMapWrap" style="background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:0.5rem;">
+          <div id="chakraMapWrap">
             <svg id="chakraMap" viewBox="0 0 300 420" width="100%" height="380" role="img" aria-labelledby="chakraMapTitle chakraMapDesc">
               <title id="chakraMapTitle">Mapa interactivo de chakras</title>
               <desc id="chakraMapDesc">Silueta esquemática con puntos de chakra clicables. Usa Tab y Enter para navegar.</desc>
             </svg>
           </div>
-          <div class="btn-row" style="margin-top:0.65rem; font-size:0.8rem; gap:0.85rem;">
-            <span style="display:inline-flex; align-items:center; gap:0.3rem;"><span style="width:12px; height:12px; border-radius:50%; background:#3A5A40; display:inline-block;"></span> Vertical</span>
-            <span style="display:inline-flex; align-items:center; gap:0.3rem;"><span style="width:12px; height:12px; border-radius:50%; background:#C27A5A; display:inline-block;"></span> Horizontal</span>
-            <span style="display:inline-flex; align-items:center; gap:0.3rem;"><span style="width:12px; height:12px; border-radius:50%; background:#B88E44; display:inline-block;"></span> Braquial (llave)</span>
-            <span style="display:inline-flex; align-items:center; gap:0.3rem;"><span style="width:12px; height:12px; border-radius:50%; background:#6B9E78; display:inline-block;"></span> Bud</span>
-            <span style="display:inline-flex; align-items:center; gap:0.3rem;"><span style="width:12px; height:12px; border-radius:50%; background:#5B7FA6; display:inline-block;"></span> Alar (aves)</span>
+          <div class="legend">
+            <span><i style="background:#6FA67C;"></i> Vertical</span>
+            <span><i style="background:#E0896A;"></i> Horizontal</span>
+            <span><i style="background:#D4AF5F;"></i> Braquial (llave)</span>
+            <span><i style="background:#6B9E78;"></i> Bud</span>
+            <span><i style="background:#7FB8D4;"></i> Alar (aves)</span>
           </div>
-          <p style="font-size:0.82rem; color:var(--muted); margin:0.6rem 0 0;">
+          <p style="font-size:0.8rem; color:var(--muted); margin:0.6rem 0 0;">
             Los puntos son esquemáticos y orientativos. No representan anatomía clínica.
           </p>
         </div>
-
-        <div class="box" id="chakraDetail" aria-live="polite" role="region" aria-label="Detalle del chakra seleccionado"></div>
+        <div id="chakraDetail" aria-live="polite" role="region" aria-label="Detalle del chakra seleccionado"></div>
       </div>
-
       <div class="chakra-strip" id="chakraStrip" role="group" aria-label="Lista de chakras de la especie seleccionada"></div>
-
       <div class="grid-2" style="margin-top:1rem;">
         <div class="box">
           <h3 style="margin-top:0;">Registro de sesión y testigo animal</h3>
           <label for="subjectName">Nombre / Referencia (ej. Luna):</label>
-          <input id="subjectName" type="text" value="Luna" maxlength="40" style="width:100%; padding:0.45rem; border-radius:8px; border:1px solid var(--border); background:var(--surface); color:var(--ink); margin:0.35rem 0 0.75rem;" />
+          <input id="subjectName" type="text" value="Luna" maxlength="40" style="width:100%; padding:0.5rem; border-radius:8px; border:1px solid var(--border); background:var(--surface); color:var(--ink); margin:0.35rem 0 0.8rem;" />
           <div class="btn-row">
             <button type="button" class="primary" onclick="logChakra('Armónico / Flujo (↻)')">Registrar Armónico</button>
             <button type="button" onclick="logChakra('Escasez / Neutro (●)')">Registrar Escasez</button>
             <button type="button" onclick="logChakra('Bloqueo / Fricción (↺)')">Registrar Bloqueo</button>
           </div>
           <div class="btn-row">
-            <button type="button" onclick="exportLog('md')">Exportar Markdown</button>
-            <button type="button" onclick="exportLog('json')">Exportar JSON</button>
-            <button type="button" onclick="triggerImportLog()">Importar JSON</button>
-            <button type="button" onclick="clearLog()">Limpiar bitácora</button>
+            <button type="button" class="ghost" onclick="exportLog('md')">Exportar Markdown</button>
+            <button type="button" class="ghost" onclick="exportLog('json')">Exportar JSON</button>
+            <button type="button" class="ghost" onclick="triggerImportLog()">Importar JSON</button>
+            <button type="button" class="ghost" onclick="clearLog()">Limpiar bitácora</button>
             <input type="file" id="importLogFile" accept=".json,application/json" style="display:none;" onchange="handleImportLogFile(event)" />
           </div>
           <div id="importLogStatus" aria-live="polite" style="font-size:0.84rem; color:var(--muted); min-height:1.2em;"></div>
         </div>
-
         <div class="box">
           <h3 style="margin-top:0;">Anatomía exclusiva en animales</h3>
           <p style="margin:0 0 0.65rem;">
@@ -432,7 +664,6 @@
           </div>
         </div>
       </div>
-
       <div class="box" style="margin-top:1rem;">
         <div class="log-toolbar" role="group" aria-label="Filtrar bitácora por sujeto">
           <button type="button" class="log-filter-btn active" data-filter="Todos" onclick="setLogFilter('Todos', this)">Todos</button>
@@ -448,21 +679,27 @@
       </div>
     </section>
 
-    <!-- 07 FUENTES -->
     <section id="fuentes" class="card">
       <div class="sec-head">
         <h2>07 · Fuentes y rigor editorial</h2>
-        <span class="sec-tag">Sin adscripción a Reiki</span>
+        <span class="sec-tag">Enfoque propio</span>
       </div>
       <ul style="margin:0; padding-left:1.25rem;">
         <li>Agrícola, G. (1556). <em>De re metallica</em> — antecedentes de prospección.</li>
         <li>Botía, J. — análisis práctico del efecto ideomotor y uso del péndulo.</li>
         <li>Bernet, J. — lectura de chakras con péndulo y gemoterapia de referencia.</li>
         <li>Vida Natural Animal — eje horizontal en perros y gatos, Chakra Braquial y Bud Chakras.</li>
-        <li>Universidad de La Salle (2021) — antecedente bibliográfico contextual sobre respuesta autonómica en reposo en caninos (no implica adscripción al Reiki).</li>
+        <li>Universidad de La Salle (2021) — antecedente bibliográfico contextual sobre respuesta autonómica en reposo en caninos.</li>
       </ul>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Guía de radiestesia · Ser Uno · Personas y animales</span>
+      <span><a href="#ser-uno">Volver al inicio</a></span>
+    </div>
+  </footer>
 
   <script>
     const STORAGE_KEY = 'radiestesia_bitacora_v1';
@@ -471,18 +708,12 @@
     const CATEGORIES = ['Persona', 'Perro', 'Gato', 'Caballo', 'Ave', 'Testigo'];
 
     const state = {
-      marco: 'binario',
-      subject: 'Persona',
-      selectedChakraIndex: 0,
-      logFilter: 'Todos',
-      blindTarget: null,
-      blindObserved: null,
-      blindHits: 0,
-      blindTotal: 0,
+      marco: 'binario', subject: 'Persona', selectedChakraIndex: 0,
+      logFilter: 'Todos', blindTarget: null, blindObserved: null,
+      blindHits: 0, blindTotal: 0,
       logsByCategory: { Persona: [], Perro: [], Gato: [], Caballo: [], Ave: [], Testigo: [] },
       logs: []
     };
-
     let neutralTimerId = null;
 
     const checklistItems = [
@@ -501,13 +732,7 @@
       mermet: '<strong>Mermet / Cámara Testigo:</strong> permite alojar muestra o referencia para trabajo a distancia; renueva el testigo entre sujetos.'
     };
 
-    const TYPE_COLORS = {
-      vertical: '#3A5A40',
-      horizontal: '#C27A5A',
-      braquial: '#B88E44',
-      bud: '#6B9E78',
-      alar: '#5B7FA6'
-    };
+    const TYPE_COLORS = { vertical: '#6FA67C', horizontal: '#E0896A', braquial: '#D4AF5F', bud: '#6B9E78', alar: '#7FB8D4' };
 
     const chakrasBySubject = {
       Persona: [
@@ -569,15 +794,9 @@
       ]
     };
 
-    function escapeAttr(s) {
-      return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-    }
-    function escapeMd(s) {
-      return String(s).replace(/([_*|`\\])/g, '\\$1');
-    }
-    function locale() {
-      return navigator.language || 'es';
-    }
+    function escapeAttr(s) { return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+    function escapeMd(s) { return String(s).replace(/([_*|`\\])/g, '\\$1'); }
+    function locale() { return navigator.language || 'es'; }
 
     function toggleCosmosMode() {
       const active = document.body.classList.toggle('cosmos-mode');
@@ -585,7 +804,7 @@
       const btn = document.getElementById('toggleCosmosBtn');
       if (btn) btn.textContent = active ? 'Cambiar a Pergamino Claro' : 'Cambiar a Modo Estelar';
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', active ? '#0D131A' : '#3A5A40');
+      if (meta) meta.setAttribute('content', active ? '#0A1628' : '#3A5A40');
     }
 
     function loadGroupedLogs() {
@@ -594,22 +813,16 @@
         const grouped = {};
         for (const cat of CATEGORIES) grouped[cat] = Array.isArray(raw[cat]) ? raw[cat] : [];
         return grouped;
-      } catch {
-        const g = {}; CATEGORIES.forEach(c => g[c] = []); return g;
-      }
+      } catch { const g = {}; CATEGORIES.forEach(c => g[c] = []); return g; }
     }
-    function saveGroupedLogs(grouped) {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(grouped)); } catch {}
-    }
+    function saveGroupedLogs(grouped) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(grouped)); } catch {} }
     function syncLogsFromStorage() {
       const grouped = loadGroupedLogs();
       state.logsByCategory = grouped;
       state.logs = CATEGORIES.flatMap(cat => grouped[cat].map(e => ({ ...e, categoria: e.categoria || cat })))
         .sort((a, b) => (b.tsEpoch || 0) - (a.tsEpoch || 0));
     }
-    function entrySignature(e) {
-      return [e.categoria || '', e.fecha || '', e.hora || '', e.sujeto || '', e.centro || '', e.lectura || '', e.marco || ''].join('|');
-    }
+    function entrySignature(e) { return [e.categoria || '', e.fecha || '', e.hora || '', e.sujeto || '', e.centro || '', e.lectura || '', e.marco || ''].join('|'); }
     function normalizeCategory(rawCat, sujeto = '') {
       if (CATEGORIES.includes(rawCat)) return rawCat;
       const match = String(sujeto).match(/\b(Persona|Perro|Gato|Caballo|Ave|Testigo)\b/);
@@ -643,10 +856,7 @@
       const el = document.getElementById('checklistCount');
       if (el) el.textContent = `${count} / ${checklistItems.length} listos`;
     }
-    function resetChecklist() {
-      try { localStorage.removeItem(PREP_KEY); } catch {}
-      initChecklist();
-    }
+    function resetChecklist() { try { localStorage.removeItem(PREP_KEY); } catch {} initChecklist(); }
 
     function updateMicro() {
       const mm = parseFloat(document.getElementById('microSlider').value);
@@ -654,9 +864,7 @@
       document.getElementById('tipVal').textContent = `${(mm * 40).toFixed(1)} mm`;
     }
     function setPostureSim(mode) {
-      document.querySelectorAll('#postureRow button').forEach(b => {
-        b.classList.toggle('active-pill', b.dataset.posture === mode);
-      });
+      document.querySelectorAll('#postureRow button').forEach(b => b.classList.toggle('active-pill', b.dataset.posture === mode));
       const notes = {
         libre: 'Sin rigidez en codo ni muñeca; la oscilación conserva nitidez.',
         codo: 'Codo apoyado: restringe la palanca natural y amortigua el giro.',
@@ -687,20 +895,15 @@
       state.blindObserved = null;
       document.getElementById('blindObserveRow').hidden = false;
       document.querySelectorAll('#blindObserveRow button').forEach(b => b.classList.remove('active-pill'));
-      document.getElementById('blindStatus').textContent = `Objetivo oculto fijado. Observa tu péndulo y registra tu observación.`;
+      document.getElementById('blindStatus').textContent = 'Objetivo oculto fijado. Observa tu péndulo y registra tu observación.';
     }
     function blindObserve(option) {
       state.blindObserved = option;
-      document.querySelectorAll('#blindObserveRow button').forEach(b => {
-        b.classList.toggle('active-pill', b.dataset.blindObs === option);
-      });
+      document.querySelectorAll('#blindObserveRow button').forEach(b => b.classList.toggle('active-pill', b.dataset.blindObs === option));
       document.getElementById('blindStatus').textContent = `Observación registrada: ${option}. Pulsa "Revelar y registrar".`;
     }
     function blindReveal() {
-      if (!state.blindTarget) {
-        document.getElementById('blindStatus').textContent = 'Primero elige un objetivo oculto.';
-        return;
-      }
+      if (!state.blindTarget) { document.getElementById('blindStatus').textContent = 'Primero elige un objetivo oculto.'; return; }
       const target = state.blindTarget;
       const observed = state.blindObserved || 'Sin observación';
       state.blindTotal += 1;
@@ -708,16 +911,12 @@
       if (match) state.blindHits += 1;
       document.getElementById('blindScore').textContent = `Aciertos: ${state.blindHits} / ${state.blindTotal}`;
       document.getElementById('blindStatus').textContent = `Objetivo: ${target} · Observación: ${observed} (${match ? 'coincidencia' : 'sin coincidencia'}).`;
-      state.blindTarget = null;
-      state.blindObserved = null;
+      state.blindTarget = null; state.blindObserved = null;
       document.getElementById('blindObserveRow').hidden = true;
       document.querySelectorAll('#blindObserveRow button').forEach(b => b.classList.remove('active-pill'));
     }
     function blindReset() {
-      state.blindHits = 0;
-      state.blindTotal = 0;
-      state.blindTarget = null;
-      state.blindObserved = null;
+      state.blindHits = 0; state.blindTotal = 0; state.blindTarget = null; state.blindObserved = null;
       document.getElementById('blindScore').textContent = 'Aciertos: 0 / 0';
       document.getElementById('blindStatus').textContent = 'Estado: selecciona un objetivo oculto.';
       document.getElementById('blindObserveRow').hidden = true;
@@ -741,13 +940,8 @@
       label.textContent = `Pausa: ${left} s`;
       neutralTimerId = setInterval(() => {
         left -= 1;
-        if (left <= 0) {
-          clearInterval(neutralTimerId);
-          neutralTimerId = null;
-          label.textContent = 'Punto Neutro listo';
-        } else {
-          label.textContent = `Pausa: ${left} s`;
-        }
+        if (left <= 0) { clearInterval(neutralTimerId); neutralTimerId = null; label.textContent = 'Punto Neutro listo'; }
+        else { label.textContent = `Pausa: ${left} s`; }
       }, 1000);
     }
 
@@ -766,8 +960,8 @@
     }
 
     function getSilhouette(species) {
-      const stroke = 'rgba(184,142,68,0.55)';
-      const fill = 'rgba(58,90,64,0.08)';
+      const stroke = 'rgba(212,175,95,0.55)';
+      const fill = 'rgba(111,166,124,0.08)';
       const base = `fill="${fill}" stroke="${stroke}" stroke-width="2"`;
       if (species === 'Persona') {
         return `<circle cx="150" cy="120" r="28" ${base}/><path d="M150 148 L150 260 M120 190 L180 190 M150 260 L130 380 M150 260 L170 380" ${base} fill="none" stroke-linecap="round"/>`;
@@ -793,7 +987,7 @@
       const list = chakrasBySubject[state.subject] || [];
       const silhouette = getSilhouette(state.subject);
       const points = list.map((c, idx) => {
-        const color = TYPE_COLORS[c.type] || '#3A5A40';
+        const color = TYPE_COLORS[c.type] || '#6FA67C';
         const active = idx === state.selectedChakraIndex;
         const r = active ? 11 : 8;
         return `<g class="chakra-point" data-idx="${idx}" tabindex="0" role="button" aria-label="${escapeAttr(c.name)} en ${escapeAttr(c.zone)}" onclick="selectChakra(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectChakra(${idx});}"><circle cx="${c.x}" cy="${c.y}" r="${r + 4}" fill="transparent"></circle><circle cx="${c.x}" cy="${c.y}" r="${r}" fill="${color}" stroke="#FAF7F2" stroke-width="2" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.35)); transition: r 0.2s ease;"></circle><text x="${c.x}" y="${c.y - r - 6}" text-anchor="middle" font-size="10" fill="currentColor" style="pointer-events:none; font-family: sans-serif;">${escapeAttr(c.name.replace(/^\d+\.\s*/, '').slice(0, 14))}</text></g>`;
@@ -830,19 +1024,14 @@
       if (!detail) return;
       detail.classList.toggle('chakra-braquial', current.type === 'braquial');
       detail.classList.toggle('bud-chakras', current.type === 'bud');
-      detail.innerHTML = `
-        <h3 style="margin-top:0;">${escapeAttr(current.name)} · ${escapeAttr(state.subject)}</h3>
-        <p style="margin:0.25rem 0;"><strong>Ubicación:</strong> ${escapeAttr(current.zone)}</p>
-        <p style="margin:0;"><strong>Guía:</strong> ${escapeAttr(current.note)}</p>
-        <p style="margin:0.5rem 0 0; font-size:0.82rem; color:var(--muted);">Tipo: ${escapeAttr(current.type)}</p>
-      `;
+      detail.innerHTML = `<h3 style="margin-top:0;">${escapeAttr(current.name)} · ${escapeAttr(state.subject)}</h3><p style="margin:0.25rem 0;"><strong>Ubicación:</strong> ${escapeAttr(current.zone)}</p><p style="margin:0;"><strong>Guía:</strong> ${escapeAttr(current.note)}</p><p style="margin:0.5rem 0 0; font-size:0.82rem; color:var(--muted);">Tipo: ${escapeAttr(current.type)}</p>`;
     }
 
     function logChakra(reading) {
       const rawName = (document.getElementById('subjectName')?.value || '').trim();
       if (rawName.length < 2) {
         const input = document.getElementById('subjectName');
-        if (input) { input.focus(); input.style.borderColor = '#C27A5A'; setTimeout(() => input.style.borderColor = '', 1500); }
+        if (input) { input.focus(); input.style.borderColor = '#E0896A'; setTimeout(() => input.style.borderColor = '', 1500); }
         return;
       }
       const current = chakrasBySubject[state.subject][state.selectedChakraIndex];
@@ -852,11 +1041,9 @@
         tsEpoch: now.getTime(),
         hora: now.toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
         fecha: now.toLocaleDateString(locale()),
-        marco: state.marco,
-        categoria,
+        marco: state.marco, categoria,
         sujeto: `${state.subject} (${rawName})`,
-        centro: current.name,
-        lectura: reading
+        centro: current.name, lectura: reading
       };
       const grouped = loadGroupedLogs();
       grouped[categoria].unshift(entry);
@@ -899,58 +1086,38 @@
       const label = state.logFilter === 'Todos' ? 'toda la bitácora' : `la bitácora de "${state.logFilter}"`;
       if (!window.confirm(`¿Borrar ${label}? Esta acción no se puede deshacer.`)) return;
       const grouped = loadGroupedLogs();
-      if (state.logFilter === 'Todos') {
-        for (const cat of CATEGORIES) grouped[cat] = [];
-      } else if (CATEGORIES.includes(state.logFilter)) {
-        grouped[state.logFilter] = [];
-      }
+      if (state.logFilter === 'Todos') { for (const cat of CATEGORIES) grouped[cat] = []; }
+      else if (CATEGORIES.includes(state.logFilter)) { grouped[state.logFilter] = []; }
       saveGroupedLogs(grouped);
       syncLogsFromStorage();
       renderLog();
     }
 
     function exportLog(fmt) {
-      const subset = state.logFilter === 'Todos'
-        ? state.logs
-        : state.logs.filter(l => l.categoria === state.logFilter);
+      const subset = state.logFilter === 'Todos' ? state.logs : state.logs.filter(l => l.categoria === state.logFilter);
       if (!subset.length) return;
       const content = fmt === 'json'
         ? JSON.stringify({ filtro: state.logFilter, registros: subset }, null, 2)
-        : [
-            `# Bitácora de radiestesia · Filtro: ${state.logFilter} (Ser Uno · Sin Reiki)`,
-            '',
-            ...subset.map(l => `- **${escapeMd(l.fecha || '')} ${escapeMd(l.hora || '')}** · ${escapeMd(l.sujeto || '')} · ${escapeMd(l.centro || '')}: ${escapeMd(l.lectura || '')}`)
-          ].join('\n');
+        : [`# Bitácora de radiestesia · Filtro: ${state.logFilter} (Ser Uno)`, '', ...subset.map(l => `- **${escapeMd(l.fecha || '')} ${escapeMd(l.hora || '')}** · ${escapeMd(l.sujeto || '')} · ${escapeMd(l.centro || '')}: ${escapeMd(l.lectura || '')}`)].join('\n');
       const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url;
-      a.download = `bitacora-${state.logFilter.toLowerCase()}.${fmt}`;
-      a.click();
+      a.href = url; a.download = `bitacora-${state.logFilter.toLowerCase()}.${fmt}`; a.click();
       URL.revokeObjectURL(url);
     }
 
-    function triggerImportLog() {
-      const input = document.getElementById('importLogFile');
-      if (!input) return;
-      input.value = '';
-      input.click();
-    }
+    function triggerImportLog() { const input = document.getElementById('importLogFile'); if (!input) return; input.value = ''; input.click(); }
 
     function extractEntriesFromPayload(payload) {
       if (Array.isArray(payload)) return payload;
       if (payload && typeof payload === 'object') {
         if (Array.isArray(payload.registros)) return payload.registros;
         if (payload.logsByCategory && typeof payload.logsByCategory === 'object') {
-          return Object.entries(payload.logsByCategory).flatMap(([cat, arr]) =>
-            Array.isArray(arr) ? arr.map(item => ({ ...item, categoria: item.categoria || cat })) : []
-          );
+          return Object.entries(payload.logsByCategory).flatMap(([cat, arr]) => Array.isArray(arr) ? arr.map(item => ({ ...item, categoria: item.categoria || cat })) : []);
         }
         const collected = [];
         for (const cat of CATEGORIES) {
-          if (Array.isArray(payload[cat])) {
-            collected.push(...payload[cat].map(item => ({ ...item, categoria: item.categoria || cat })));
-          }
+          if (Array.isArray(payload[cat])) collected.push(...payload[cat].map(item => ({ ...item, categoria: item.categoria || cat })));
         }
         return collected;
       }
@@ -961,17 +1128,11 @@
       const file = event?.target?.files?.[0];
       const statusEl = document.getElementById('importLogStatus');
       if (!file) return;
-      if (file.size > 2_000_000) {
-        if (statusEl) statusEl.textContent = 'Archivo demasiado grande (máx. 2 MB).';
-        return;
-      }
+      if (file.size > 2_000_000) { if (statusEl) statusEl.textContent = 'Archivo demasiado grande (máx. 2 MB).'; return; }
       try {
         const parsed = JSON.parse(await file.text());
         const incoming = extractEntriesFromPayload(parsed);
-        if (!incoming.length) {
-          if (statusEl) statusEl.textContent = 'JSON sin registros válidos.';
-          return;
-        }
+        if (!incoming.length) { if (statusEl) statusEl.textContent = 'JSON sin registros válidos.'; return; }
         const grouped = loadGroupedLogs();
         const seenByCat = {};
         for (const cat of CATEGORIES) seenByCat[cat] = new Set(grouped[cat].map(entrySignature));
@@ -984,118 +1145,195 @@
             tsEpoch: typeof rawEntry.tsEpoch === 'number' ? rawEntry.tsEpoch : nowEpoch,
             hora: rawEntry.hora || new Date(nowEpoch).toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
             fecha: rawEntry.fecha || new Date(nowEpoch).toLocaleDateString(locale()),
-            marco: rawEntry.marco || 'binario',
-            categoria,
+            marco: rawEntry.marco || 'binario', categoria,
             sujeto: rawEntry.sujeto || `${categoria} (Importado)`,
             centro: rawEntry.centro || 'Centro general',
             lectura: rawEntry.lectura || 'Sin lectura'
           };
           const sig = entrySignature(entry);
           if (seenByCat[categoria].has(sig)) { skipped += 1; continue; }
-          seenByCat[categoria].add(sig);
-          grouped[categoria].push(entry);
-          added += 1;
+          seenByCat[categoria].add(sig); grouped[categoria].push(entry); added += 1;
         }
         for (const cat of CATEGORIES) grouped[cat].sort((a, b) => (b.tsEpoch || 0) - (a.tsEpoch || 0));
-        saveGroupedLogs(grouped);
-        syncLogsFromStorage();
-        renderLog();
+        saveGroupedLogs(grouped); syncLogsFromStorage(); renderLog();
         if (statusEl) statusEl.textContent = `Fusionados: +${added} (omitidos ${skipped} duplicados).`;
-      } catch {
-        if (statusEl) statusEl.textContent = 'Error al leer el JSON.';
-      }
+      } catch { if (statusEl) statusEl.textContent = 'Error al leer el JSON.'; }
     }
 
-    // Canvas cósmico del Ser Uno
+    // Canvas estelar mejorado
     (() => {
       const canvas = document.getElementById('cosmos-bg');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
       const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
       let reduced = mq.matches;
-      let stars = [], pointer = { x: 0.5, y: 0.5 };
-      let rafId = null;
+      let stars = [], constellations = [], pointer = { x: 0.5, y: 0.5 };
+      let rafId = null, t0 = performance.now();
 
-      mq.addEventListener('change', e => { reduced = e.matches; if (reduced && rafId) { cancelAnimationFrame(rafId); rafId = null; } else if (!reduced) loop(); });
+      mq.addEventListener('change', e => {
+        reduced = e.matches;
+        if (reduced && rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        else if (!reduced) loop();
+      });
 
       const resize = () => {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = Math.floor(innerWidth * dpr);
         canvas.height = Math.floor(innerHeight * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        stars = Array.from({ length: innerWidth < 640 ? 55 : 95 }, () => ({
+        const count = innerWidth < 640 ? 70 : 140;
+        stars = Array.from({ length: count }, () => ({
           x: Math.random() * innerWidth,
           y: Math.random() * innerHeight,
-          r: Math.random() * 1.6 + 0.4,
-          a: Math.random() * 0.65 + 0.15,
-          v: (Math.random() * 0.18 + 0.04) * (Math.random() < 0.5 ? -1 : 1)
+          r: Math.random() * 1.8 + 0.6,
+          a: Math.random() * 0.7 + 0.25,
+          v: (Math.random() * 0.10 + 0.02) * (Math.random() < 0.5 ? -1 : 1),
+          tw: Math.random() * Math.PI * 2,
+          hue: Math.random() < 0.25 ? 'warm' : 'cool'
         }));
+        // Constelaciones: grupos de 3-5 estrellas unidas por líneas tenues
+        constellations = [];
+        for (let i = 0; i < 6; i++) {
+          const n = 3 + Math.floor(Math.random() * 3);
+          const pts = Array.from({ length: n }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight }));
+          constellations.push(pts);
+        }
       };
 
       window.addEventListener('resize', resize);
-      window.addEventListener('pointermove', e => {
-        pointer.x = e.clientX / innerWidth;
-        pointer.y = e.clientY / innerHeight;
-      }, { passive: true });
+      window.addEventListener('pointermove', e => { pointer.x = e.clientX / innerWidth; pointer.y = e.clientY / innerHeight; }, { passive: true });
       resize();
 
       function draw(t = 0) {
+        const time = (t - t0) / 1000;
         ctx.clearRect(0, 0, innerWidth, innerHeight);
         const isCosmos = document.body.classList.contains('cosmos-mode');
+
+        // Fondo
         const grad = ctx.createRadialGradient(
           innerWidth * pointer.x, innerHeight * pointer.y, 40,
-          innerWidth * 0.5, innerHeight * 0.5, Math.max(innerWidth, innerHeight) * 0.85
+          innerWidth * 0.5, innerHeight * 0.5, Math.max(innerWidth, innerHeight) * 0.9
         );
         if (isCosmos) {
-          grad.addColorStop(0, 'rgba(184, 142, 68, 0.12)');
-          grad.addColorStop(0.55, 'rgba(18, 30, 44, 0.94)');
-          grad.addColorStop(1, 'rgba(8, 12, 18, 0.99)');
+          grad.addColorStop(0, 'rgba(40, 70, 110, 0.35)');
+          grad.addColorStop(0.4, 'rgba(16, 32, 54, 0.85)');
+          grad.addColorStop(1, 'rgba(6, 12, 24, 0.98)');
         } else {
-          grad.addColorStop(0, 'rgba(184, 142, 68, 0.06)');
+          grad.addColorStop(0, 'rgba(212, 175, 95, 0.10)');
           grad.addColorStop(1, 'rgba(250, 247, 242, 0)');
         }
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, innerWidth, innerHeight);
 
-        for (const s of stars) {
-          if (!reduced) s.x = (s.x + s.v + innerWidth) % innerWidth;
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fillStyle = isCosmos ? `rgba(244, 216, 155, ${s.a})` : `rgba(58, 90, 64, ${s.a * 0.30})`;
-          ctx.fill();
+        // Nebulosa sutil
+        if (isCosmos) {
+          const neb = ctx.createRadialGradient(innerWidth * 0.25, innerHeight * 0.3, 10, innerWidth * 0.25, innerHeight * 0.3, innerWidth * 0.4);
+          neb.addColorStop(0, 'rgba(127, 184, 212, 0.10)');
+          neb.addColorStop(1, 'rgba(127, 184, 212, 0)');
+          ctx.fillStyle = neb;
+          ctx.fillRect(0, 0, innerWidth, innerHeight);
+          const neb2 = ctx.createRadialGradient(innerWidth * 0.8, innerHeight * 0.7, 10, innerWidth * 0.8, innerHeight * 0.7, innerWidth * 0.35);
+          neb2.addColorStop(0, 'rgba(212, 175, 95, 0.08)');
+          neb2.addColorStop(1, 'rgba(212, 175, 95, 0)');
+          ctx.fillStyle = neb2;
+          ctx.fillRect(0, 0, innerWidth, innerHeight);
         }
 
+        // Constelaciones
+        if (isCosmos) {
+          ctx.strokeStyle = 'rgba(212, 175, 95, 0.10)';
+          ctx.lineWidth = 1;
+          for (const pts of constellations) {
+            ctx.beginPath();
+            pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+            ctx.stroke();
+            for (const p of pts) {
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, 1.4, 0, Math.PI * 2);
+              ctx.fillStyle = 'rgba(244, 216, 155, 0.55)';
+              ctx.fill();
+            }
+          }
+        }
+
+        // Estrellas con parpadeo
+        for (const s of stars) {
+          if (!reduced) s.x = (s.x + s.v + innerWidth) % innerWidth;
+          const twinkle = reduced ? 1 : (0.75 + 0.25 * Math.sin(time * 2 + s.tw));
+          const alpha = s.a * twinkle;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          if (isCosmos) {
+            ctx.fillStyle = s.hue === 'warm'
+              ? `rgba(244, 216, 155, ${alpha})`
+              : `rgba(200, 225, 255, ${alpha})`;
+          } else {
+            ctx.fillStyle = `rgba(58, 90, 64, ${alpha * 0.28})`;
+          }
+          ctx.fill();
+
+          // Halo en estrellas grandes
+          if (isCosmos && s.r > 1.5) {
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r * 3, 0, Math.PI * 2);
+            ctx.fillStyle = s.hue === 'warm' ? `rgba(244, 216, 155, ${alpha * 0.08})` : `rgba(200, 225, 255, ${alpha * 0.08})`;
+            ctx.fill();
+          }
+        }
+
+        // Anillos centrales sutiles
         const cx = innerWidth * 0.5 + (pointer.x - 0.5) * 24;
         const cy = innerHeight * 0.45 + (pointer.y - 0.5) * 24;
         ctx.save();
-        ctx.strokeStyle = isCosmos ? 'rgba(212, 175, 95, 0.14)' : 'rgba(184, 142, 68, 0.10)';
+        ctx.strokeStyle = isCosmos ? 'rgba(212, 175, 95, 0.12)' : 'rgba(184, 142, 68, 0.10)';
         ctx.lineWidth = 1;
         [110, 190, 270].forEach((rad, i) => {
           ctx.beginPath();
-          ctx.arc(cx, cy, rad + Math.sin(t * 0.0006 + i) * 4, 0, Math.PI * 2);
+          ctx.arc(cx, cy, rad + Math.sin(time * 0.6 + i) * 4, 0, Math.PI * 2);
           ctx.stroke();
         });
         ctx.restore();
       }
 
-      function loop(t = 0) {
+      function loop(t = performance.now()) {
         if (reduced) { draw(t); return; }
         draw(t);
         rafId = requestAnimationFrame(loop);
       }
 
-      // Pausa el loop cuando el modo cosmos está inactivo
       const observer = new MutationObserver(() => {
         if (!document.body.classList.contains('cosmos-mode')) {
           if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-          draw(0);
-        } else if (!reduced && !rafId) {
-          loop();
-        }
+          draw(performance.now());
+        } else if (!reduced && !rafId) { loop(); }
       });
       observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
       loop();
+    })();
+
+    // Scroll-spy y animación de entrada
+    (() => {
+      const sections = document.querySelectorAll('section.card');
+      if (!sections.length) return;
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(entries => {
+          entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.08 });
+        sections.forEach(s => io.observe(s));
+      } else {
+        sections.forEach(s => s.classList.add('visible'));
+      }
+      const navLinks = Array.from(document.querySelectorAll('nav.sticky-nav a'));
+      const spy = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            const id = '#' + e.target.id;
+            navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+          }
+        });
+      }, { rootMargin: '-40% 0px -55% 0px' });
+      sections.forEach(s => spy.observe(s));
     })();
 
     // Init
