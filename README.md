@@ -1,22 +1,64 @@
-# Guía práctica e ilustrada de radiestesia · Personas, Perros y Gatos
+# Guía práctica e ilustrada de radiestesia · Ser Uno
 
-Aplicación web interactiva en un solo archivo (`index.html`) para estudiar y practicar la radiestesia ideomotora, la calibración del péndulo, el retorno al punto neutro y la anatomía sutil comparada en personas, perros y gatos —integrada con el umbral del **Ser Uno** y **sin adscripción al Reiki**.
+Guía interactiva de radiestesia para **personas, perros, gatos, caballos y aves**. Incluye mapa de chakras clicable, entrenador de práctica ciega anti-sesgo, bitácora persistente, simulador de péndulo y checklist de preparación.
 
-## Características principales
+🔗 **URL pública:** https://universodeluz.github.io/guia-radiestesia-ser-uno/
 
-- **Umbral del Ser Uno y práctica ciega:** Tres preceptos (*Conocimiento*, *Entendimiento* y *Amor* convergentes en el *Ser despierto*), selector entre marco operativo (*Sí / No / Neutro*) y no dual (*Flujo / Fricción / Silencio*), y entrenador anti-sesgo ideomotor.
-- **Fundamentos y simulador físico:** Explicación del efecto ideomotor, amplificación por longitud de cadena y simulador de postura (*Mano libre*, *Codo apoyado*, *Expectativa consciente*).
-- **Familias de péndulos e higiene:** Comparativa y cuidados para madera, metal, minerales/cuarzos y péndulos Mermet con cámara testigo (sin materiales sintéticos).
-- **Preparación y cierre sin Reiki:** Checklist persistente en `localStorage`, respiración diafragmática lenta, pausa de retorno al punto neutro con temporizador y cierre con lavado de manos.
-- **Mapas de chakras y trabajo con testigo:** Eje vertical humano (1–7), eje horizontal cuadrúpedo (1–7), **8.º Chakra Braquial (Llave)** en hombros/escápulas, **Bud Chakras** en patas y orejas, mesa testigo a distancia (5–15 cm) y bitácora exportable en **Markdown** y **JSON**.
+---
 
-## Alcance del Ser Uno y desvinculación del Reiki
+## ✨ Qué incluye
 
-Este repositorio opera bajo el marco de **radiestesia ideomotora y unidad del Ser Uno**. Se han retirado las técnicas de linaje Reiki y las etiquetas de terapia Reiki de la interfaz y la estructura principal; el antecedente bibliográfico de la Universidad de La Salle (2021) figura únicamente como referencia contextual sobre respuesta autonómica en reposo en caninos.
+- **00 · Umbral del Ser Uno** — preceptos, marco operativo vs. no dual, entrenador de práctica ciega.
+- **01 · Ciencia y fundamentos** — efecto ideomotor, simulador de micromovimiento, postura.
+- **02 · Familias de péndulos** — madera, metal, minerales, Mermet/testigo, con tabla de higiene.
+- **03 · Postura y cierre** — checklist persistente (6 pasos), regla multiespecie, nota ética.
+- **04 · Código personal** — simulador de péndulo animado (Sí/No/Tal vez/Neutro), pausa de retorno.
+- **05 · Precisión en las preguntas** — ejemplos de preguntas cerradas y adecuadas.
+- **06 · Chakras comparados** — mapa interactivo para **Persona, Perro, Gato, Caballo, Ave y Testigo**, con detalle por chakra, bitácora por especie y exportación MD/JSON.
+- **07 · Fuentes** — referencias históricas y bibliográficas.
 
-## Estructura del repositorio
+Además:
+- Tema **cosmos estelar** (canvas animado) y **pergamino claro**, con preferencia persistente.
+- **PWA instalable** (manifest + service worker).
+- **Accesibilidad**: `aria-live`, navegación por teclado en el mapa, `prefers-reduced-motion`.
+- **Sin dependencias externas**: todo el CSS, JS y SVG están inline.
 
-```text
-.
-├── index.html   # Aplicación completa (HTML, CSS y JavaScript vanilla)
-└── README.md    # Documentación del proyecto y despliegue
+---
+
+## 📁 Estructura del repositorio
+guia-radiestesia-ser-uno/
+├── index.html          # Página principal (HTML + CSS + JS inline)
+├── og-image.png        # Imagen social 1200×630 (Open Graph / Twitter)
+├── icon-192.png        # Icono PWA 192×192
+├── icon-512.png        # Icono PWA 512×512
+├── manifest.json       # Manifiesto PWA
+├── sw.js               # Service Worker (caché offline)
+├── 404.html            # Redirección a la guía
+└── README.md           # Este archivo
+
+---
+
+## 🚀 Publicar en GitHub Pages
+
+1. Sube todos los archivos a la rama `main` en la raíz del repo.
+2. Ve a **Settings → Pages**.
+3. Source: **Deploy from a branch** → Branch: `main` → Folder: `/ (root)` → **Save**.
+4. Espera 1–2 minutos. La URL será:https://github.com/universodeluz/guia-radiestesia-ser-uno/
+5. 
+> ⚠️ **Importante:** el repositorio debe llamarse `guia-radiestesia-ser-uno` (sin guion ni punto final). Si tiene otro nombre, la URL cambia y los metadatos `og:url` / `canonical` del `index.html` deben actualizarse.
+
+---
+
+## 🛠️ Cómo editar
+
+### Cambiar contenido de texto
+Todo el contenido está en `index.html`. Busca la sección por su `id` (`#ser-uno`, `#ciencia`, `#familias`, etc.).
+
+### Añadir o editar chakras
+En el `<script>`, busca `chakrasBySubject` y edita el array de la especie correspondiente:
+
+```js
+Persona: [
+  { name: '1. Raíz', zone: 'Base de la columna', note: 'Inicio ascendente obligatorio (1 → 7).', type: 'vertical', x: 150, y: 360 },
+  // ...
+]
