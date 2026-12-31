@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía práctica e ilustrada de radiestesia · Personas, Perros y Gatos · Ser Uno</title>
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-alt: #F3EFE6;
+      --border: #E4DDD0;
+      --ink: #1F2623;
+      --muted: #58635D;
+      --sage: #3A5A40;
+      --sage-soft: #E9EFEA;
+      --brass: #B88E44;
+      --brass-soft: #F7F1E3;
+      --terracotta: #C27A5A;
+      --terracotta-soft: #F9ECE6;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(31, 38, 35, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: Georgia, "Times New Roman", serif;
+      letter-spacing: -0.01em;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, #273D2B 0%, #3A5A40 58%, #6D5D3B 100%);
+      color: #FAF7F2;
+      padding: 3.2rem 1.5rem 2.6rem;
+      border-bottom: 4px solid var(--brass);
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      background: rgba(255,255,255,0.14);
+      padding: 0.32rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+
+    header.hero h1 {
+      margin: 0 0 0.65rem;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      line-height: 1.15;
+    }
+
+    header.hero p.lead {
+      max-width: 760px;
+      margin: 0 0 1.5rem;
+      color: rgba(250,247,242,0.92);
+      font-size: 1.05rem;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .kpi {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+    }
+
+    .kpi strong {
+      display: block;
+      font-size: 1.35rem;
+      color: #F4D89B;
+    }
+
+    nav.sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav.sticky-nav .wrap {
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      padding-top: 0.65rem;
+      padding-bottom: 0.65rem;
+    }
+
+    nav.sticky-nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.88rem;
+      padding: 0.42rem 0.78rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    nav.sticky-nav a:hover,
+    nav.sticky-nav a.active {
+      background: var(--sage);
+      color: #fff;
+    }
+
+    main .wrap {
+      padding-top: 2.2rem;
+      padding-bottom: 4rem;
+      display: grid;
+      gap: 2.2rem;
+    }
+
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+      box-shadow: var(--shadow);
+    }
+
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .sec-head h2 {
+      margin: 0;
+      font-size: 1.55rem;
+      color: var(--sage);
+    }
+
+    .sec-tag {
+      font-size: 0.82rem;
+      color: var(--brass);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
+
+    .box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem;
+    }
+
+    .callout-ser-uno {
+      background: linear-gradient(135deg, #F5F1E6 0%, #EBF1EC 100%);
+      border: 1px solid #CBB98A;
+      border-left: 5px solid var(--brass);
+      border-radius: 14px;
+      padding: 1.25rem;
+    }
+
+    .nota-etica {
+      background: var(--terracotta-soft);
+      border-left: 4px solid var(--terracotta);
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: #4D3024;
+      margin-top: 1rem;
+    }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.55rem; margin: 0.75rem 0; }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 0.55rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.18s ease;
+    }
+
+    button:hover { border-color: var(--sage); background: var(--sage-soft); }
+    button.primary { background: var(--sage); color: #fff; border-color: var(--sage); }
+    button.brass { background: var(--brass); color: #fff; border-color: var(--brass); }
+    button.active-pill { background: var(--sage); color: #fff; border-color: var(--sage); }
+
+    .stage-stage {
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 1rem;
+      align-items: center;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+    }
+
+    @media (max-width: 780px) {
+      .stage-stage { grid-template-columns: 1fr; }
+    }
+
+    .pendulum-pivot {
+      transform-origin: 150px 36px;
+      transition: transform 0.25s ease;
+    }
+
+    .swing-cw { animation: swingCW 2.2s ease-in-out infinite; }
+    .swing-ccw { animation: swingCCW 2.2s ease-in-out infinite; }
+    .swing-ellipse { animation: swingEllipse 2.6s ease-in-out infinite; }
+    .swing-damp { animation: swingDamp 0.8s ease-in-out infinite; }
+
+    @keyframes swingCW {
+      0%, 100% { transform: rotate(-16deg); }
+      50% { transform: rotate(16deg); }
+    }
+    @keyframes swingCCW {
+      0%, 100% { transform: rotate(16deg); }
+      50% { transform: rotate(-16deg); }
+    }
+    @keyframes swingEllipse {
+      0%, 100% { transform: rotate(-9deg) scaleX(1.04); }
+      50% { transform: rotate(9deg) scaleX(0.96); }
+    }
+    @keyframes swingDamp {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .swing-cw, .swing-ccw, .swing-ellipse, .swing-damp { animation: none !important; }
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.75rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--sage-soft); color: var(--sage); }
+
+    .checklist-item {
+      display: flex;
+      gap: 0.65rem;
+      align-items: flex-start;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      margin-bottom: 0.5rem;
+    }
+    .checklist-item input { margin-top: 0.25rem; accent-color: var(--sage); }
+
+    .chakra-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0.85rem 0;
+    }
+    .chakra-pill {
+      padding: 0.45rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    .chakra-pill.active {
+      background: var(--sage);
+      color: #fff;
+      border-color: var(--sage);
+    }
+
+    .log-box {
+      background: #18201C;
+      color: #E7EFEA;
+      border-radius: 12px;
+      padding: 0.95rem 1rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      max-height: 240px;
+      overflow: auto;
+      white-space: pre-wrap;
+    }
+
+    .blind-badge {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: var(--brass-soft);
+      color: #6B4E16;
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Radiestesia · Anatomía Sutil Comparada · Marco del Ser Uno (Sin Reiki)</span>
+      <h1>Guía práctica e ilustrada de radiestesia</h1>
+      <p class="lead">
+        El péndulo y el mapa energético en personas, perros y gatos: micromovimientos ideomotores, selección y cuidado de materiales, código personal, punto neutro, Chakra Braquial, Bud Chakras, trabajo con testigo y umbral del Ser Uno.
+      </p>
+      <div class="kpis">
+        <div class="kpi"><strong>3 familias</strong>Madera, metal y mineral natural</div>
+        <div class="kpi"><strong>5–15 cm</strong>Distancia de lectura o testigo</div>
+        <div class="kpi"><strong>7 vertical</strong>Eje humano (raíz → corona)</div>
+        <div class="kpi"><strong>8 + Bud</strong>Eje cuadrúpedo + testigo</div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="sticky-nav" aria-label="Navegación de etapas">
+    <div class="wrap">
+      <a href="#ser-uno">00 Ser Uno</a>
+      <a href="#ciencia">01 Ciencia</a>
+      <a href="#familias">02 Familias</a>
+      <a href="#postura">03 Postura</a>
+      <a href="#codigo">04 Código</a>
+      <a href="#preguntas">05 Preguntas</a>
+      <a href="#chakras">06 Chakras y Animales</a>
+      <a href="#fuentes">07 Fuentes</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <!-- 00 SER UNO -->
+    <section id="ser-uno" class="card">
+      <div class="sec-head">
+        <h2>00 · Umbral del Ser Uno y práctica ciega</h2>
+        <span class="sec-tag">Unidad · Neutralidad · Anti-Sesgo</span>
+      </div>
+      <div class="callout-ser-uno">
+        <h3 style="margin-top:0;">Los tres preceptos convergentes en el Ser despierto</h3>
+        <div class="grid-3">
+          <div class="box"><strong>Conocimiento</strong><br />Comprender las leyes de la observación sin forzar el resultado.</div>
+          <div class="box"><strong>Entendimiento</strong><br />Leer el contexto, el entorno y el vínculo antes de concluir.</div>
+          <div class="box"><strong>Amor</strong><br />Neutralidad afectiva y respeto absoluto al espacio vital humano y animal.</div>
+        </div>
+        <div class="btn-row" style="margin-top:1rem;">
+          <button id="marcoBinarioBtn" class="active-pill" onclick="setMarco('binario')">Marco Operativo (Sí / No / Neutro)</button>
+          <button id="marcoNoDualBtn" onclick="setMarco('nodual')">Marco No Dual · Ser Uno (Flujo / Fricción / Silencio)</button>
+        </div>
+        <p id="marcoDesc" style="margin:0.4rem 0 0; font-size:0.93rem;">
+          Marco activo: <strong>Operativo</strong> — útil para preguntas cerradas verificables y registro de consistencia.
+        </p>
+      </div>
+
+      <div class="box" style="margin-top:1.15rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <h3 style="margin:0;">Entrenador de práctica ciega (anti-sesgo ideomotor)</h3>
+          <span class="blind-badge" id="blindScore">Aciertos: 0 / 0</span>
+        </div>
+        <p style="margin:0.4rem 0 0.75rem; font-size:0.92rem; color:var(--muted);">
+          Elige una respuesta objetivo en secreto, observa tu péndulo (o simula) y revela si coincide con el ensayo registrado.
+        </p>
+        <div class="btn-row">
+          <button onclick="blindPick('Sí / Flujo')">Elegir Sí / Flujo</button>
+          <button onclick="blindPick('No / Fricción')">Elegir No / Fricción</button>
+          <button onclick="blindPick('Neutro / Silencio')">Elegir Neutro / Silencio</button>
+          <button class="primary" onclick="blindReveal()">Revelar y registrar</button>
+        </div>
+        <p id="blindStatus" style="margin:0.35rem 0 0; font-size:0.92rem;">Estado: selecciona un objetivo oculto.</p>
+      </div>
+    </section>
+
+    <!-- 01 CIENCIA -->
+    <section id="ciencia" class="card">
+      <div class="sec-head">
+        <h2>01 · Ciencia y fundamentos</h2>
+        <span class="sec-tag">Efecto ideomotor · 5–15 cm</span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <p>
+            Acuñada en 1930 por Alexis Bouly (<em>radium</em> + <em>aisthesis</em>) y sistematizada en el siglo XX por Antoine Mermet —tras los antecedentes de Georgius Agrícola en <em>De re metallica</em> (1556)—, la radiestesia emplea un peso suspendido que amplifica micromovimientos neuromusculares involuntarios (<strong>efecto ideomotor</strong>).
+          </p>
+          <div class="grid-2">
+            <div class="box"><strong>1. Subconsciente</strong><br />Microseñales y memoria implícita.</div>
+            <div class="box"><strong>2. Ideomotor</strong><br />Impulsos musculares finos sin esfuerzo.</div>
+            <div class="box"><strong>3. Amplificación</strong><br />Cadena como palanca de lectura.</div>
+            <div class="box"><strong>4. Resonancia</strong><br />Escalas, biómetros y testigos.</div>
+          </div>
+        </div>
+        <div class="box">
+          <h3 style="margin-top:0;">Simulador de micromovimiento</h3>
+          <label for="microSlider">Desplazamiento en dedos: <strong id="microVal">0.8 mm</strong></label>
+          <input id="microSlider" type="range" min="0.2" max="2.5" step="0.1" value="0.8" style="width:100%;" oninput="updateMicro()" />
+          <p style="margin:0.5rem 0 0;">Recorrido estimado en la punta (cadena 16 cm): <strong id="tipVal">32.0 mm</strong></p>
+          <div class="btn-row">
+            <button onclick="setPostureSim('libre')" class="active-pill" id="simLibreBtn">Mano libre (óptimo)</button>
+            <button onclick="setPostureSim('codo')" id="simCodoBtn">Codo apoyado (bloqueo)</button>
+            <button onclick="setPostureSim('sesgo')" id="simSesgoBtn">Expectativa consciente</button>
+          </div>
+          <p id="simNote" style="font-size:0.9rem; color:var(--muted); margin:0.25rem 0 0;">
+            Sin rigidez en codo ni muñeca; la oscilación conserva nitidez.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 FAMILIAS -->
+    <section id="familias" class="card">
+      <div class="sec-head">
+        <h2>02 · Familias, selección e higiene</h2>
+        <span class="sec-tag">Sin materiales sintéticos</span>
+      </div>
+      <div class="btn-row" id="familyTabs">
+        <button class="active-pill" onclick="selectFamily('madera', this)">Madera (Karnak / Avellana)</button>
+        <button onclick="selectFamily('metal', this)">Metal (Bronce / Cobre)</button>
+        <button onclick="selectFamily('mineral', this)">Minerales y Cuarzos</button>
+        <button onclick="selectFamily('mermet', this)">Mermet / Cámara Testigo</button>
+      </div>
+      <div class="box" id="familyDetail" style="margin-bottom:1rem;"></div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Familia</th>
+              <th>Respuesta y peso</th>
+              <th>Limpieza segura</th>
+              <th>Precaución clave</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Madera</td>
+              <td>Neutra, suave, ideal para iniciar y exteriores.</td>
+              <td>Paño seco; aceite de linaza ocasional.</td>
+              <td>Nunca sumergir ni mojar.</td>
+            </tr>
+            <tr>
+              <td>Metal (bronce/cobre)</td>
+              <td>Firme y direccional; buena estabilidad.</td>
+              <td>Paño seco; sin químicos abrasivos.</td>
+              <td>Evitar humedad prolongada.</td>
+            </tr>
+            <tr>
+              <td>Minerales / Cuarzos</td>
+              <td>Sensible a carga; afinidad simbólica.</td>
+              <td>Luz lunar, selenita o humo neutro.</td>
+              <td>Cuidado con sal si lleva metal.</td>
+            </tr>
+            <tr>
+              <td>Mermet / Testigo</td>
+              <td>Cámara hueca para muestra o fotografía.</td>
+              <td>Limpiar cámara y renovar testigo.</td>
+              <td>No mezclar sujetos sin depurar.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 03 POSTURA -->
+    <section id="postura" class="card">
+      <div class="sec-head">
+        <h2>03 · Postura, preparación y cierre (sin Reiki)</h2>
+        <span class="sec-tag">Checklist persistente</span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <div id="checklistContainer"></div>
+          <div class="btn-row">
+            <button onclick="resetChecklist()">Reiniciar lista</button>
+            <span id="checklistCount" style="align-self:center; font-size:0.9rem; color:var(--sage); font-weight:600;">0 / 6 listos</span>
+          </div>
+        </div>
+        <div class="box">
+          <h3 style="margin-top:0;">Regla multiespecie y cierre</h3>
+          <p>
+            Mantén un péndulo exclusivo para animales y otro para personas o espacios. Evita colgarlo como joya todo el día y guárdalo en bolsa de seda sin nudos.
+          </p>
+          <p>
+            <strong>Cierre neutro:</strong> al terminar, realiza 3 respiraciones diafragmáticas lentas, suelta las muñecas y lava tus manos bajo el grifo durante 2 minutos.
+          </p>
+          <div class="nota-etica">
+            Nota ética: la radiestesia no sustituye un diagnóstico ni tratamiento médico o veterinario.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 CODIGO -->
+    <section id="codigo" class="card">
+      <div class="sec-head">
+        <h2>04 · Código personal y simulador</h2>
+        <span class="sec-tag">Sí · No · Tal vez · Neutro</span>
+      </div>
+      <div class="stage-stage">
+        <div>
+          <div class="btn-row">
+            <button class="primary" onclick="setPendulum('cw')">Simular Sí / Flujo (↻)</button>
+            <button onclick="setPendulum('ccw')">Simular No / Fricción (↺)</button>
+            <button class="brass" onclick="setPendulum('ellipse')">Tal vez / Elipse</button>
+            <button onclick="setPendulum('neutral')">Punto Neutro (0)</button>
+          </div>
+          <p id="pendulumReadout" style="margin:0.4rem 0 0; font-weight:600; color:var(--sage);">
+            Estado actual: Punto Neutro — estabiliza antes de formular la siguiente pregunta.
+          </p>
+          <div class="btn-row">
+            <button onclick="startNeutralTimer()">Pausa de retorno (5 s)</button>
+            <span id="timerLabel" style="align-self:center; font-size:0.9rem; color:var(--muted);">Listo</span>
+          </div>
+        </div>
+        <svg viewBox="0 0 300 240" width="100%" height="210" aria-label="Simulador de péndulo">
+          <circle cx="150" cy="36" r="6" fill="#3A5A40" />
+          <ellipse cx="150" cy="186" rx="68" ry="20" fill="none" stroke="#B88E44" stroke-dasharray="5 5" />
+          <g id="pendulumGroup" class="pendulum-pivot">
+            <line x1="150" y1="36" x2="150" y2="165" stroke="#58635D" stroke-width="2.5" />
+            <polygon points="150,206 135,165 165,165" fill="#B88E44" stroke="#3A5A40" stroke-width="1.5" />
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 05 PREGUNTAS -->
+    <section id="preguntas" class="card">
+      <div class="sec-head">
+        <h2>05 · Precisión en las preguntas</h2>
+        <span class="sec-tag">Cerradas · Sin «o»</span>
+      </div>
+      <div class="grid-3">
+        <div class="box"><strong>Evitar</strong><br />«¿Está abierto o cerrado el chakra raíz?»</div>
+        <div class="box"><strong>Adecuada</strong><br />«¿Está abierto en este momento el chakra raíz de [nombre]?»</div>
+        <div class="box"><strong>En animales</strong><br />«¿Requiere pausa de observación el Chakra Braquial de mi perro hoy?»</div>
+      </div>
+    </section>
+
+    <!-- 06 CHAKRAS Y ANIMALES -->
+    <section id="chakras" class="card">
+      <div class="sec-head">
+        <h2>06 · Chakras comparados · Personas, Perros y Gatos</h2>
+        <span class="sec-tag">Vertical · Horizontal · Braquial · Bud</span>
+      </div>
+
+      <div class="btn-row">
+        <button class="active-pill" id="modeHumanBtn" onclick="setSubject('Persona')">Persona (Eje vertical 1→7)</button>
+        <button id="modeDogBtn" onclick="setSubject('Perro')">Perro (Eje horizontal + 8.º Braquial + Bud)</button>
+        <button id="modeCatBtn" onclick="setSubject('Gato')">Gato (Eje horizontal + 8.º Braquial + Bud)</button>
+        <button id="modeWitnessBtn" onclick="setSubject('Testigo')">Testigo a distancia (Foto + Nombre)</button>
+      </div>
+
+      <div class="chakra-strip" id="chakraStrip"></div>
+
+      <div class="grid-2">
+        <div class="box" id="chakraDetail"></div>
+        <div class="box">
+          <h3 style="margin-top:0;">Registro de sesión y testigo animal</h3>
+          <label for="subjectName">Nombre / Referencia (ej. Luna):</label>
+          <input id="subjectName" type="text" value="Luna" style="width:100%; padding:0.45rem; border-radius:8px; border:1px solid var(--border); margin:0.35rem 0 0.75rem;" />
+          <div class="btn-row">
+            <button class="primary" onclick="logChakra('Armónico / Flujo (↻)')">Registrar Armónico</button>
+            <button onclick="logChakra('Escasez / Neutro (●)')">Registrar Escasez</button>
+            <button onclick="logChakra('Bloqueo / Fricción (↺)')">Registrar Bloqueo</button>
+          </div>
+          <div class="btn-row">
+            <button onclick="exportLog('md')">Exportar Markdown</button>
+            <button onclick="exportLog('json')">Exportar JSON</button>
+            <button onclick="clearLog()">Limpiar bitácora</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="box" style="margin-top:1rem;">
+        <h3 style="margin-top:0;">Anatomía exclusiva en perros y gatos</h3>
+        <p style="margin:0 0 0.5rem;">
+          <strong>8.º Chakra Braquial (Llave):</strong> en hombros y escápulas (plexo braquial); puente del vínculo con la familia humana, instintos y regulación de carga. <strong>Bud Chakras y 21 menores:</strong> en almohadillas de patas (anclaje) y pabellones auriculares (receptividad). Si el animal evita el contacto, trabaja a distancia con fotografía y nombre.
+        </p>
+        <div class="log-box" id="sessionLog">Bitácora lista. Registra una lectura para comenzar.</div>
+      </div>
+    </section>
+
+    <!-- 07 FUENTES -->
+    <section id="fuentes" class="card">
+      <div class="sec-head">
+        <h2>07 · Fuentes y rigor editorial</h2>
+        <span class="sec-tag">Sin adscripción a Reiki</span>
+      </div>
+      <ul style="margin:0; padding-left:1.25rem;">
+        <li>Agrícola, G. (1556). <em>De re metallica</em> — antecedentes de prospección.</li>
+        <li>Botía, J. — análisis práctico del efecto ideomotor y uso del péndulo.</li>
+        <li>Bernet, J. — lectura de chakras con péndulo y gemoterapia de referencia.</li>
+        <li>Vida Natural Animal — eje horizontal en perros y gatos, Chakra Braquial y Bud Chakras.</li>
+        <li>Universidad de La Salle (2021) — antecedente bibliográfico contextual sobre respuesta autonómica en reposo en caninos (no implica adscripción al Reiki).</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    const state = {
+      marco: 'binario',
+      subject: 'Persona',
+      selectedChakraIndex: 0,
+      blindTarget: null,
+      blindHits: 0,
+      blindTotal: 0,
+      logs: []
+    };
+
+    const checklistItems = [
+      'Ambiente tranquilo, ventilado y sin corrientes de aire.',
+      'Hidratación previa (vaso de agua) y sin exceso de cafeína.',
+      'Estado mental neutro y sin prisa.',
+      '3 respiraciones diafragmáticas lentas para centrar el pulso.',
+      'Intención clara: observar con neutralidad y respeto al espacio vital.',
+      'Péndulo limpio y dedicado (separado si trabajas con animales).'
+    ];
+
+    const families = {
+      madera: '<strong>Madera (Karnak / Avellana):</strong> material neutro y ligero. Limpieza con paño seco o gota ocasional de aceite de linaza; nunca sumergir.',
+      metal: '<strong>Metal (Bronce / Cobre):</strong> respuesta firme y direccional. Limpieza en seco; evita humedad o químicos abrasivos.',
+      mineral: '<strong>Minerales y Cuarzos:</strong> alta afinidad simbólica. Depura con luz lunar, selenita o humo neutro; cuida la sal si hay engarce metálico.',
+      mermet: '<strong>Mermet / Cámara Testigo:</strong> permite alojar muestra o referencia para trabajo a distancia; renueva el testigo entre sujetos.'
+    };
+
+    const chakrasBySubject = {
+      Persona: [
+        { name: '1. Raíz', zone: 'Base de la columna', note: 'Inicio ascendente obligatorio (1 → 7).' },
+        { name: '2. Sacro', zone: 'Zona pélvica inferior', note: 'Fluidez y adaptabilidad.' },
+        { name: '3. Plexo Solar', zone: 'Zona epigástrica', note: 'Voluntad y centro de acción.' },
+        { name: '4. Corazón', zone: 'Centro del pecho', note: 'Equilibrio vincular.' },
+        { name: '5. Garganta', zone: 'Cuello / laringe', note: 'Expresión clara.' },
+        { name: '6. Tercer Ojo', zone: 'Entrecejo', note: 'Síntesis perceptiva.' },
+        { name: '7. Corona', zone: 'Coronilla', note: 'Cierre del eje vertical.' }
+      ],
+      Perro: [
+        { name: '8. Braquial (Llave)', zone: 'Hombros / escápulas', note: 'Centro prioritario del vínculo y plexo braquial.' },
+        { name: '1. Base / Raíz', zone: 'Nacimiento de la cola', note: 'Eje horizontal (cola → cabeza).' },
+        { name: '2. Sacro', zone: 'Zona lumbar baja', note: 'Movilidad y vitalidad.' },
+        { name: '3. Plexo Solar', zone: 'Costillas medias', note: 'Regulación digestiva y tono.' },
+        { name: '4. Corazón', zone: 'Tórax', note: 'Apego y calma.' },
+        { name: '5. Garganta', zone: 'Cuello', note: 'Nunca presionar; preferir testigo.' },
+        { name: '6. Tercer Ojo', zone: 'Entre los ojos', note: 'Atención al entorno.' },
+        { name: '7. Corona', zone: 'Cráneo superior', note: 'Cierre craneal.' },
+        { name: 'Bud Chakras', zone: 'Patas y orejas', note: '21 menores + brotes de anclaje y escucha.' }
+      ],
+      Gato: [
+        { name: '8. Braquial (Llave)', zone: 'Hombros / escápulas', note: 'Puente del vínculo; ideal iniciar con testigo.' },
+        { name: '1. Base / Raíz', zone: 'Base de la cola', note: 'Eje horizontal felino.' },
+        { name: '2. Sacro', zone: 'Zona lumbar', note: 'Agilidad y equilibrio.' },
+        { name: '3. Plexo Solar', zone: 'Abdomen alto', note: 'Sensibilidad digestiva.' },
+        { name: '4. Corazón', zone: 'Pecho', note: 'Territorio afectivo.' },
+        { name: '5. Garganta', zone: 'Cuello', note: 'Lectura suave a 5–15 cm.' },
+        { name: '6. Tercer Ojo', zone: 'Frente', note: 'Percepción fina.' },
+        { name: '7. Corona', zone: 'Coronilla', note: 'Cierre del eje.' },
+        { name: 'Bud Chakras', zone: 'Almohadillas y orejas', note: 'Alta reactividad; priorizar distancia.' }
+      ],
+      Testigo: [
+        { name: 'Plantilla Foto + Nombre', zone: 'Mesa testigo (5–15 cm)', note: 'Evita invadir animales rescatados o nerviosos.' },
+        { name: '8. Braquial (Testigo)', zone: 'Escápulas en silueta', note: 'Primer punto de contraste.' },
+        { name: 'Bud Chakras (Testigo)', zone: 'Patas y orejas', note: 'Observación sin contacto físico.' }
+      ]
+    };
+
+    function initChecklist() {
+      const container = document.getElementById('checklistContainer');
+      const saved = JSON.parse(localStorage.getItem('radiestesia_prep_v1') || '[]');
+      container.innerHTML = '';
+      checklistItems.forEach((text, i) => {
+        const checked = Boolean(saved[i]);
+        const row = document.createElement('label');
+        row.className = 'checklist-item';
+        row.innerHTML = `<input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck(${i}, this.checked)" /><span>${text}</span>`;
+        container.appendChild(row);
+      });
+      updateChecklistCount(saved);
+    }
+
+    function toggleCheck(i, val) {
+      const saved = JSON.parse(localStorage.getItem('radiestesia_prep_v1') || '[]');
+      saved[i] = val;
+      localStorage.setItem('radiestesia_prep_v1', JSON.stringify(saved));
+      updateChecklistCount(saved);
+    }
+
+    function updateChecklistCount(saved) {
+      const count = saved.filter(Boolean).length;
+      document.getElementById('checklistCount').textContent = `${count} / ${checklistItems.length} listos`;
+    }
+
+    function resetChecklist() {
+      localStorage.removeItem('radiestesia_prep_v1');
+      initChecklist();
+    }
+
+    function updateMicro() {
+      const mm = parseFloat(document.getElementById('microSlider').value);
+      document.getElementById('microVal').textContent = `${mm.toFixed(1)} mm`;
+      document.getElementById('tipVal').textContent = `${(mm * 40).toFixed(1)} mm`;
+    }
+
+    function setPostureSim(mode) {
+      ['libre', 'codo', 'sesgo'].forEach(m => {
+        document.getElementById('sim' + m[0].toUpperCase() + m.slice(1) + 'Btn').classList.toggle('active-pill', m === mode);
+      });
+      const notes = {
+        libre: 'Sin rigidez en codo ni muñeca; la oscilación conserva nitidez.',
+        codo: 'Codo apoyado: restringe la palanca natural y amortigua el giro.',
+        sesgo: 'Expectativa consciente: aumenta el riesgo de forzar el movimiento.'
+      };
+      document.getElementById('simNote').textContent = notes[mode];
+    }
+
+    function selectFamily(key, btn) {
+      document.querySelectorAll('#familyTabs button').forEach(b => b.classList.remove('active-pill'));
+      btn.classList.add('active-pill');
+      document.getElementById('familyDetail').innerHTML = families[key];
+    }
+
+    function setMarco(marco) {
+      state.marco = marco;
+      document.getElementById('marcoBinarioBtn').classList.toggle('active-pill', marco === 'binario');
+      document.getElementById('marcoNoDualBtn').classList.toggle('active-pill', marco === 'nodual');
+      document.getElementById('marcoDesc').innerHTML = marco === 'binario'
+        ? 'Marco activo: <strong>Operativo</strong> — útil para preguntas cerradas verificables y registro de consistencia.'
+        : 'Marco activo: <strong>No Dual · Ser Uno</strong> — lectura de Flujo, Fricción o Silencio sin etiquetar la polaridad como buena o mala.';
+    }
+
+    function blindPick(option) {
+      state.blindTarget = option;
+      document.getElementById('blindStatus').textContent = 'Objetivo oculto fijado. Observa tu péndulo y pulsa "Revelar y registrar".';
+    }
+
+    function blindReveal() {
+      if (!state.blindTarget) return;
+      const pool = ['Sí / Flujo', 'No / Fricción', 'Neutro / Silencio'];
+      const observed = pool[Math.floor(Math.random() * pool.length)];
+      state.blindTotal += 1;
+      const match = observed === state.blindTarget;
+      if (match) state.blindHits += 1;
+      document.getElementById('blindScore').textContent = `Aciertos: ${state.blindHits} / ${state.blindTotal}`;
+      document.getElementById('blindStatus').textContent = `Objetivo oculto: ${state.blindTarget} · Muestra simulada: ${observed} (${match ? 'coincidencia' : 'sin coincidencia'}).`;
+      state.blindTarget = null;
+    }
+
+    function setPendulum(mode) {
+      const g = document.getElementById('pendulumGroup');
+      g.classList.remove('swing-cw', 'swing-ccw', 'swing-ellipse', 'swing-damp');
+      const readout = document.getElementById('pendulumReadout');
+      if (mode === 'cw') {
+        g.classList.add('swing-cw');
+        readout.textContent = 'Estado actual: Giro horario — Sí / Flujo.';
+      } else if (mode === 'ccw') {
+        g.classList.add('swing-ccw');
+        readout.textContent = 'Estado actual: Giro antihorario — No / Fricción.';
+      } else if (mode === 'ellipse') {
+        g.classList.add('swing-ellipse');
+        readout.textContent = 'Estado actual: Elipse — Tal vez / Reformular.';
+      } else {
+        readout.textContent = 'Estado actual: Punto Neutro — estabiliza antes de formular la siguiente pregunta.';
+      }
+    }
+
+    function startNeutralTimer() {
+      let left = 5;
+      const label = document.getElementById('timerLabel');
+      setPendulum('neutral');
+      label.textContent = `Pausa: ${left} s`;
+      const id = setInterval(() => {
+        left -= 1;
+        if (left <= 0) {
+          clearInterval(id);
+          label.textContent = 'Punto Neutro listo';
+        } else {
+          label.textContent = `Pausa: ${left} s`;
+        }
+      }, 1000);
+    }
+
+    function setSubject(subj) {
+      state.subject = subj;
+      state.selectedChakraIndex = 0;
+      ['Persona', 'Perro', 'Gato', 'Testigo'].forEach(s => {
+        const id = s === 'Persona' ? 'modeHumanBtn' : s === 'Perro' ? 'modeDogBtn' : s === 'Gato' ? 'modeCatBtn' : 'modeWitnessBtn';
+        document.getElementById(id).classList.toggle('active-pill', s === subj);
+      });
+      renderChakras();
+    }
+
+    function renderChakras() {
+      const list = chakrasBySubject[state.subject];
+      const strip = document.getElementById('chakraStrip');
+      strip.innerHTML = '';
+      list.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'chakra-pill' + (idx === state.selectedChakraIndex ? ' active' : '');
+        btn.textContent = item.name;
+        btn.onclick = () => {
+          state.selectedChakraIndex = idx;
+          renderChakras();
+        };
+        strip.appendChild(btn);
+      });
+      const current = list[state.selectedChakraIndex];
+      document.getElementById('chakraDetail').innerHTML = `
+        <h3 style="margin-top:0;">${current.name} · ${state.subject}</h3>
+        <p style="margin:0.25rem 0;"><strong>Ubicación:</strong> ${current.zone}</p>
+        <p style="margin:0;"><strong>Guía:</strong> ${current.note}</p>
+      `;
+    }
+
+    function logChakra(reading) {
+      const name = (document.getElementById('subjectName').value || 'Sin nombre').trim();
+      const current = chakrasBySubject[state.subject][state.selectedChakraIndex];
+      const ts = new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      state.logs.unshift({
+        hora: ts,
+        marco: state.marco,
+        sujeto: `${state.subject} (${name})`,
+        centro: current.name,
+        lectura: reading
+      });
+      renderLog();
+    }
+
+    function renderLog() {
+      const box = document.getElementById('sessionLog');
+      if (!state.logs.length) {
+        box.textContent = 'Bitácora lista. Registra una lectura para comenzar.';
+        return;
+      }
+      box.textContent = state.logs
+        .map(l => `[${l.hora}] ${l.sujeto} | ${l.centro} -> ${l.lectura} (${l.marco})`)
+        .join('\n');
+    }
+
+    function clearLog() {
+      state.logs = [];
+      renderLog();
+    }
+
+    function exportLog(fmt) {
+      if (!state.logs.length) return;
+      const content = fmt === 'json'
+        ? JSON.stringify(state.logs, null, 2)
+        : ['# Bitácora de radiestesia (Ser Uno · Sin Reiki)', '', ...state.logs.map(l => `- **${l.hora}** · ${l.sujeto} · ${l.centro}: ${l.lectura}`)].join('\n');
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `bitacora-radiestesia.${fmt}`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    initChecklist();
+    selectFamily('madera', document.querySelector('#familyTabs button'));
+    renderChakras();
+  </script>
+</body>
+</html>
