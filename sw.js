@@ -1,9 +1,9 @@
-const CACHE = 'radiestesia-ser-uno-v6';
+const CACHE = 'radiestesia-ser-uno-v7';
 const ASSETS = [
   './', './index.html', './manifest.json',
   './og-image.png', './icon-192.png', './icon-512.png',
-  './chakras-persona.jpeg', './chakras-perro.jpeg', './chakras-gato.jpeg',
-  './chakras-caballo.jpeg', './chakras-ave.jpeg', './chakras-testigo.jpeg'
+  './chakras-persona.jpg', './chakras-perro.jpg', './chakras-gato.jpg',
+  './chakras-caballo.jpg', './chakras-ave.jpg', './chakras-testigo.jpg'
 ];
 
 self.addEventListener('install', event => {
