@@ -380,7 +380,15 @@
     footer.site-footer a { color: var(--brass); text-decoration: none; }
     footer.site-footer a:hover { text-decoration: underline; }
 
-    /* Ilustración + Lightbox */
+    /* Ilustración + Lightbox + Resaltado */
+    #illustrationWrap {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.5rem;
+      overflow: hidden;
+    }
     #illustrationWrap img {
       width: 100%;
       height: auto;
@@ -389,6 +397,26 @@
       transition: transform 0.3s ease;
     }
     #illustrationWrap img:hover { transform: scale(1.01); }
+    #chakraHighlight {
+      position: absolute;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 3px solid #F4D89B;
+      box-shadow: 0 0 0 5px rgba(244, 216, 155, 0.35), 0 0 18px rgba(244, 216, 155, 0.95);
+      transform: translate(-50%, -50%);
+      transition: top 0.25s ease, left 0.25s ease, opacity 0.2s ease;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 3;
+    }
+    #chakraHighlight::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      background: rgba(244, 216, 155, 0.40);
+    }
     #lightbox {
       position: fixed; inset: 0; z-index: 100;
       background: rgba(4, 8, 16, 0.94);
@@ -660,7 +688,9 @@
         <button type="button" role="tab" aria-selected="false" data-species="Ave" onclick="setSubject('Ave', this)">Ave</button>
         <button type="button" role="tab" aria-selected="false" data-species="Testigo" onclick="setSubject('Testigo', this)">Testigo a distancia</button>
       </div>
+
       <div class="grid-2" style="align-items:start;">
+        <!-- Mapa SVG -->
         <div class="box" style="padding:1rem;">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.6rem;">
             <h3 style="margin:0;">Mapa de ubicación</h3>
@@ -683,24 +713,26 @@
             Los puntos son esquemáticos y orientativos. No representan anatomía clínica.
           </p>
         </div>
-        <div id="chakraDetail" aria-live="polite" role="region" aria-label="Detalle del chakra seleccionado"></div>
+
+        <!-- Ilustración con resaltado -->
+        <div class="box" style="padding:1rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.6rem;">
+            <h3 style="margin:0;">Ilustración de referencia</h3>
+            <button type="button" class="brass" onclick="openLightbox()">Ampliar</button>
+          </div>
+          <div id="illustrationWrap">
+            <img id="chakraIllustration" src="./chakras-persona.jpeg" alt="Ubicación de los chakras en Persona" loading="lazy" />
+            <div id="chakraHighlight" aria-hidden="true"></div>
+          </div>
+          <p id="illustrationCaption" style="font-size:0.82rem; color:var(--muted); margin:0.6rem 0 0;">
+            Ilustración orientativa de los centros energéticos principales.
+          </p>
+        </div>
       </div>
 
-      <!-- Ilustración detallada -->
-      <div class="box" style="margin-top:1rem; padding:1rem;">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.6rem;">
-          <h3 style="margin:0;">Ilustración de referencia</h3>
-          <button type="button" class="ghost" onclick="openLightbox()">Ampliar</button>
-        </div>
-        <div id="illustrationWrap" style="background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:0.5rem;">
-          <img id="chakraIllustration" src="./chakras-persona.jpg" alt="Ubicación de los chakras en Persona" loading="lazy" />
-        </div>
-        <p id="illustrationCaption" style="font-size:0.82rem; color:var(--muted); margin:0.6rem 0 0;">
-          Ilustración orientativa de los centros energéticos principales.
-        </p>
-      </div>
-
+      <div id="chakraDetail" aria-live="polite" role="region" aria-label="Detalle del chakra seleccionado" style="margin-top:1rem;"></div>
       <div class="chakra-strip" id="chakraStrip" role="group" aria-label="Lista de chakras de la especie seleccionada"></div>
+
       <div class="grid-2" style="margin-top:1rem;">
         <div class="box">
           <h3 style="margin-top:0;">Registro de sesión y testigo animal</h3>
@@ -723,13 +755,14 @@
         <div class="box">
           <h3 style="margin-top:0;">Anatomía exclusiva en animales</h3>
           <p style="margin:0 0 0.65rem;">
-            <strong>8.º Chakra Braquial (Llave):</strong> en hombros y escápulas (plexo braquial); puente del vínculo con la familia humana, instintos y regulación de carga. <strong>Bud Chakras y 21 menores:</strong> en almohadillas de patas (anclaje) y pabellones auriculares (receptividad). <strong>En caballos</strong>, el eje horizontal recorre lomo y grupa; el Braquial se lee en la cruz y las Bud en cascos y ollares. <strong>En aves</strong>, el eje es vertical corto (base de la cola → corona) y los centros alares en la articulación del ala.
+            <strong>8.º Chakra Braquial (Llave):</strong> en hombros y escápulas (plexo braquial). <strong>Bud Chakras y 21 menores:</strong> en almohadillas de patas y pabellones auriculares. <strong>En caballos</strong>, el Braquial se lee en la cruz y las Bud en cascos y ollares. <strong>En aves</strong>, el eje es vertical corto y los centros alares en la articulación del ala.
           </p>
           <div class="nota-etica">
             En caballos y aves, prioriza el trabajo a distancia con fotografía y nombre. Evita el contacto si el animal muestra estrés, y nunca sustituyas diagnóstico veterinario.
           </div>
         </div>
       </div>
+
       <div class="box" style="margin-top:1rem;">
         <div class="log-toolbar" role="group" aria-label="Filtrar bitácora por sujeto">
           <button type="button" class="log-filter-btn active" data-filter="Todos" onclick="setLogFilter('Todos', this)">Todos</button>
@@ -770,7 +803,7 @@
   <!-- Lightbox -->
   <div id="lightbox" role="dialog" aria-modal="true" aria-label="Ilustración ampliada" hidden>
     <button type="button" id="lightboxClose" onclick="closeLightbox()" aria-label="Cerrar">Cerrar ✕</button>
-    <img id="lightboxImg" src="./chakras-persona.jpg" alt="Ilustración ampliada" />
+    <img id="lightboxImg" src="./chakras-persona.jpeg" alt="Ilustración ampliada" />
   </div>
 
   <script>
@@ -780,12 +813,12 @@
     const CATEGORIES = ['Persona', 'Perro', 'Gato', 'Caballo', 'Ave', 'Testigo'];
 
     const SUBJECT_IMAGES = {
-      Persona: './chakras-persona.jpg',
-      Perro: './chakras-perro.jpg',
-      Gato: './chakras-gato.jpg',
-      Caballo: './chakras-caballo.jpg',
-      Ave: './chakras-ave.jpg',
-      Testigo: './chakras-testigo.jpg'
+      Persona: './chakras-persona.jpeg',
+      Perro: './chakras-perro.jpeg',
+      Gato: './chakras-gato.jpeg',
+      Caballo: './chakras-caballo.jpeg',
+      Ave: './chakras-ave.jpeg',
+      Testigo: './chakras-testigo.jpeg'
     };
 
     const SUBJECT_CAPTIONS = {
@@ -795,6 +828,68 @@
       Caballo: 'Chakras en los caballos: eje horizontal, Braquial en la cruz y secundarios en cascos.',
       Ave: 'Chakras en las aves: eje vertical corto y centros alares en las alas.',
       Testigo: 'Plantilla de radiestesia y radiónica para armonización y diagnóstico a distancia.'
+    };
+
+    /* Coordenadas (%) del resaltado sobre la ilustración .jpeg de cada especie */
+    const SUBJECT_OVERLAYS = {
+      Persona: [
+        { name: '1. Raíz', x: 50, y: 63 },
+        { name: '2. Sacro', x: 50, y: 57 },
+        { name: '3. Plexo Solar', x: 50, y: 50 },
+        { name: '4. Corazón', x: 50, y: 44 },
+        { name: '5. Garganta', x: 50, y: 37 },
+        { name: '6. Tercer Ojo', x: 50, y: 31 },
+        { name: '7. Corona', x: 50, y: 25 }
+      ],
+      Perro: [
+        { name: '8. Braquial (Llave)', x: 44, y: 50 },
+        { name: '1. Base / Raíz', x: 73, y: 58 },
+        { name: '2. Sacro', x: 64, y: 52 },
+        { name: '3. Plexo Solar', x: 54, y: 52 },
+        { name: '4. Corazón', x: 42, y: 48 },
+        { name: '5. Garganta', x: 32, y: 42 },
+        { name: '6. Tercer Ojo', x: 30, y: 35 },
+        { name: '7. Corona', x: 31, y: 27 },
+        { name: 'Bud Chakras', x: 46, y: 82 }
+      ],
+      Gato: [
+        { name: '8. Braquial (Llave)', x: 44, y: 50 },
+        { name: '1. Base / Raíz', x: 75, y: 55 },
+        { name: '2. Sacro', x: 66, y: 52 },
+        { name: '3. Plexo Solar', x: 54, y: 52 },
+        { name: '4. Corazón', x: 44, y: 48 },
+        { name: '5. Garganta', x: 34, y: 42 },
+        { name: '6. Tercer Ojo', x: 33, y: 35 },
+        { name: '7. Corona', x: 34, y: 27 },
+        { name: 'Bud Chakras', x: 46, y: 84 }
+      ],
+      Caballo: [
+        { name: '8. Braquial (Llave)', x: 37, y: 52 },
+        { name: '1. Base / Raíz', x: 70, y: 50 },
+        { name: '2. Sacro', x: 62, y: 48 },
+        { name: '3. Plexo Solar', x: 52, y: 52 },
+        { name: '4. Corazón', x: 45, y: 48 },
+        { name: '5. Garganta', x: 34, y: 44 },
+        { name: '6. Tercer Ojo', x: 27, y: 32 },
+        { name: '7. Corona', x: 28, y: 25 },
+        { name: 'Bud Chakras', x: 60, y: 86 }
+      ],
+      Ave: [
+        { name: '1. Base / Raíz', x: 58, y: 68 },
+        { name: '2. Sacro', x: 56, y: 62 },
+        { name: '3. Plexo Solar', x: 54, y: 53 },
+        { name: '4. Corazón', x: 51, y: 46 },
+        { name: '5. Garganta', x: 47, y: 40 },
+        { name: '6. Tercer Ojo', x: 43, y: 31 },
+        { name: '7. Corona', x: 43, y: 24 },
+        { name: 'Centros Alares', x: 64, y: 48 }
+      ],
+      Testigo: [
+        { name: 'Casilla del Testigo', x: 28, y: 38 },
+        { name: 'Eje vertical 1–7', x: 50, y: 52 },
+        { name: 'Biometro / Frecuencia', x: 22, y: 78 },
+        { name: 'Porcentaje de Armonización', x: 78, y: 78 }
+      ]
     };
 
     const state = {
@@ -1055,6 +1150,7 @@
       if (cap) cap.textContent = SUBJECT_CAPTIONS[subj] || '';
       renderChakraMap();
       renderChakras();
+      updateHighlight();
     }
 
     function getSilhouette(species) {
@@ -1099,6 +1195,18 @@
       state.selectedChakraIndex = idx;
       renderChakraMap();
       renderChakras();
+      updateHighlight();
+    }
+
+    function updateHighlight() {
+      const hl = document.getElementById('chakraHighlight');
+      if (!hl) return;
+      const overlays = SUBJECT_OVERLAYS[state.subject] || [];
+      const current = overlays[state.selectedChakraIndex];
+      if (!current) { hl.style.opacity = '0'; return; }
+      hl.style.left = current.x + '%';
+      hl.style.top = current.y + '%';
+      hl.style.opacity = '1';
     }
 
     function renderChakras() {
@@ -1259,7 +1367,7 @@
     }
 
     function openLightbox() {
-      const src = document.getElementById('chakraIllustration')?.src || './chakras-persona.jpg';
+      const src = document.getElementById('chakraIllustration')?.src || './chakras-persona.jpeg';
       const img = document.getElementById('lightboxImg');
       const lb = document.getElementById('lightbox');
       if (!lb || !img) return;
