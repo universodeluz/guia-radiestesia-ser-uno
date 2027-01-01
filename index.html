@@ -379,6 +379,36 @@
     }
     footer.site-footer a { color: var(--brass); text-decoration: none; }
     footer.site-footer a:hover { text-decoration: underline; }
+
+    /* Ilustración + Lightbox */
+    #illustrationWrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      transition: transform 0.3s ease;
+    }
+    #illustrationWrap img:hover { transform: scale(1.01); }
+    #lightbox {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(4, 8, 16, 0.94);
+      display: grid; place-items: center; padding: 1rem;
+      backdrop-filter: blur(8px);
+    }
+    #lightbox[hidden] { display: none; }
+    #lightbox img {
+      max-width: 100%;
+      max-height: 92vh;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+    }
+    #lightboxClose {
+      position: absolute; top: 1rem; right: 1rem;
+      background: var(--brass-bright); color: #0A1628;
+      border: none; border-radius: 999px;
+      padding: 0.6rem 1.1rem; font-weight: 800;
+      cursor: pointer; font-size: 0.9rem;
+    }
   </style>
 </head>
 <body class="cosmos-mode">
@@ -655,6 +685,21 @@
         </div>
         <div id="chakraDetail" aria-live="polite" role="region" aria-label="Detalle del chakra seleccionado"></div>
       </div>
+
+      <!-- Ilustración detallada -->
+      <div class="box" style="margin-top:1rem; padding:1rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.6rem;">
+          <h3 style="margin:0;">Ilustración de referencia</h3>
+          <button type="button" class="ghost" onclick="openLightbox()">Ampliar</button>
+        </div>
+        <div id="illustrationWrap" style="background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:0.5rem;">
+          <img id="chakraIllustration" src="./chakras-persona.jpg" alt="Ubicación de los chakras en Persona" loading="lazy" />
+        </div>
+        <p id="illustrationCaption" style="font-size:0.82rem; color:var(--muted); margin:0.6rem 0 0;">
+          Ilustración orientativa de los centros energéticos principales.
+        </p>
+      </div>
+
       <div class="chakra-strip" id="chakraStrip" role="group" aria-label="Lista de chakras de la especie seleccionada"></div>
       <div class="grid-2" style="margin-top:1rem;">
         <div class="box">
@@ -722,11 +767,35 @@
     </div>
   </footer>
 
+  <!-- Lightbox -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Ilustración ampliada" hidden>
+    <button type="button" id="lightboxClose" onclick="closeLightbox()" aria-label="Cerrar">Cerrar ✕</button>
+    <img id="lightboxImg" src="./chakras-persona.jpg" alt="Ilustración ampliada" />
+  </div>
+
   <script>
     const STORAGE_KEY = 'radiestesia_bitacora_v1';
     const PREP_KEY = 'radiestesia_prep_v1';
     const THEME_KEY = 'radiestesia_theme_v1';
     const CATEGORIES = ['Persona', 'Perro', 'Gato', 'Caballo', 'Ave', 'Testigo'];
+
+    const SUBJECT_IMAGES = {
+      Persona: './chakras-persona.jpg',
+      Perro: './chakras-perro.jpg',
+      Gato: './chakras-gato.jpg',
+      Caballo: './chakras-caballo.jpg',
+      Ave: './chakras-ave.jpg',
+      Testigo: './chakras-testigo.jpg'
+    };
+
+    const SUBJECT_CAPTIONS = {
+      Persona: 'Los 7 centros energéticos principales en el cuerpo humano.',
+      Perro: 'Chakras en los perros: eje horizontal, 4.º Braquial y chakras secundarios en almohadillas.',
+      Gato: 'Chakras en los gatos: eje horizontal y centros secundarios en almohadillas y orejas.',
+      Caballo: 'Chakras en los caballos: eje horizontal, Braquial en la cruz y secundarios en cascos.',
+      Ave: 'Chakras en las aves: eje vertical corto y centros alares en las alas.',
+      Testigo: 'Plantilla de radiestesia y radiónica para armonización y diagnóstico a distancia.'
+    };
 
     const state = {
       marco: 'binario', subject: 'Persona', selectedChakraIndex: 0,
@@ -809,9 +878,10 @@
         { name: 'Centros Alares', zone: 'Articulación del ala', note: 'Par; lectura a distancia.', type: 'alar', x: 110, y: 220 }
       ],
       Testigo: [
-        { name: 'Plantilla Foto + Nombre', zone: 'Mesa testigo (5–15 cm)', note: 'Evita invadir animales rescatados o nerviosos.', type: 'braquial', x: 150, y: 200 },
-        { name: '8. Braquial (Testigo)', zone: 'Escápulas en silueta', note: 'Primer punto de contraste.', type: 'braquial', x: 195, y: 220 },
-        { name: 'Bud Chakras (Testigo)', zone: 'Patas y orejas', note: 'Observación sin contacto físico.', type: 'bud', x: 150, y: 300 }
+        { name: 'Casilla del Testigo', zone: 'Nombre, foto o muestra', note: 'Ancla de referencia para lectura a distancia (5–15 cm).', type: 'braquial', x: 90, y: 150 },
+        { name: 'Eje vertical 1–7', zone: 'Silueta de la persona', note: 'Lectura secuencial raíz → corona sobre la plantilla.', type: 'vertical', x: 150, y: 235 },
+        { name: 'Biometro / Frecuencia', zone: 'Esquina inferior izquierda', note: 'Escala de 0 a 10.000+ UB para frecuencia del testigo.', type: 'bud', x: 70, y: 340 },
+        { name: 'Porcentaje de Armonización', zone: 'Esquina inferior derecha', note: 'Escala 0–100 % para armonización y decágono amplificador.', type: 'alar', x: 230, y: 340 }
       ]
     };
 
@@ -976,6 +1046,13 @@
       });
       const label = document.getElementById('mapSpeciesLabel');
       if (label) label.textContent = subj;
+      const img = document.getElementById('chakraIllustration');
+      const cap = document.getElementById('illustrationCaption');
+      if (img) {
+        img.src = SUBJECT_IMAGES[subj] || SUBJECT_IMAGES.Persona;
+        img.alt = `Ubicación de los chakras en ${subj}`;
+      }
+      if (cap) cap.textContent = SUBJECT_CAPTIONS[subj] || '';
       renderChakraMap();
       renderChakras();
     }
@@ -999,7 +1076,7 @@
       if (species === 'Ave') {
         return `<ellipse cx="150" cy="220" rx="45" ry="70" ${base}/><circle cx="150" cy="135" r="22" ${base}/><path d="M128 210 Q90 200 80 220 Q95 235 128 228" ${base} fill="none" stroke-linecap="round"/><path d="M172 210 Q210 200 220 220 Q205 235 172 228" ${base} fill="none" stroke-linecap="round"/><path d="M150 290 L140 340 M150 290 L160 340" ${base} fill="none" stroke-linecap="round"/>`;
       }
-      return `<rect x="90" y="140" width="120" height="160" rx="12" ${base}/><text x="150" y="225" text-anchor="middle" font-size="14" fill="currentColor" style="font-family: sans-serif;">Foto + Nombre</text>`;
+      return `<rect x="90" y="140" width="120" height="160" rx="12" ${base}/><text x="150" y="225" text-anchor="middle" font-size="14" fill="currentColor" style="font-family: sans-serif;">Testigo</text><path d="M40 300 A60 60 0 0 0 100 360" ${base} fill="none"/><path d="M260 300 A60 60 0 0 1 200 360" ${base} fill="none"/>`;
     }
 
     function renderChakraMap() {
@@ -1180,6 +1257,23 @@
         if (statusEl) statusEl.textContent = `Fusionados: +${added} (omitidos ${skipped} duplicados).`;
       } catch { if (statusEl) statusEl.textContent = 'Error al leer el JSON.'; }
     }
+
+    function openLightbox() {
+      const src = document.getElementById('chakraIllustration')?.src || './chakras-persona.jpg';
+      const img = document.getElementById('lightboxImg');
+      const lb = document.getElementById('lightbox');
+      if (!lb || !img) return;
+      img.src = src;
+      lb.hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox');
+      if (!lb) return;
+      lb.hidden = true;
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
 
     (() => {
       const canvas = document.getElementById('cosmos-bg');
