@@ -7,6 +7,7 @@
   <meta name="description" content="Guía práctica de radiestesia para personas, perros, gatos, caballos y aves: efecto ideomotor, Chakra Braquial, Bud Chakras y bitácora." />
   <meta name="theme-color" content="#0A1628" />
   <link rel="canonical" href="https://universodeluz.github.io/guia-radiestesia-ser-uno/" />
+
   <meta property="og:title" content="Guía práctica e ilustrada de radiestesia · Ser Uno" />
   <meta property="og:site_name" content="Radiestesia · Ser Uno" />
   <meta property="og:description" content="Péndulo y mapa energético en personas y animales. Práctica ciega anti-sesgo, bitácora y simuladores." />
@@ -16,10 +17,12 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="es_ES" />
+
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Guía práctica e ilustrada de radiestesia · Ser Uno" />
   <meta name="twitter:description" content="Péndulo y mapa energético en personas y animales." />
   <meta name="twitter:image" content="https://universodeluz.github.io/guia-radiestesia-ser-uno/og-image.png" />
+
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
@@ -102,8 +105,17 @@
     .log-box { background:rgba(8,16,30,0.92); color:#E8EEF6; border:1px solid rgba(212,175,95,0.35); border-radius:12px; padding:1rem 1.1rem; font-family:ui-monospace,Menlo,monospace; font-size:0.84rem; max-height:260px; overflow:auto; white-space:pre-wrap; }
     .blind-badge { display:inline-block; padding:0.28rem 0.7rem; border-radius:999px; background:var(--brass-soft); color:var(--brass); border:1px solid var(--border-strong); font-weight:700; font-size:0.82rem; }
     .nota-etica { background:var(--terracotta-soft); border-left:4px solid var(--terracotta); padding:0.9rem 1.1rem; border-radius:10px; font-size:0.9rem; margin-top:1rem; }
-    #illustrationWrap { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:0.5rem; }
+    #illustrationWrap { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:0.5rem; position:relative; overflow:hidden; }
     #illustrationWrap img { width:100%; height:auto; display:block; border-radius:10px; }
+    #chakraHighlight {
+      position:absolute; width:38px; height:38px; border-radius:50%;
+      border:3px solid #F4D89B;
+      box-shadow:0 0 0 5px rgba(244,216,155,0.35), 0 0 18px rgba(244,216,155,0.95);
+      transform:translate(-50%,-50%);
+      transition:top 0.25s ease, left 0.25s ease, opacity 0.2s ease;
+      pointer-events:none; opacity:0; z-index:3;
+    }
+    #chakraHighlight::after { content:""; position:absolute; inset:6px; border-radius:50%; background:rgba(244,216,155,0.40); }
     #lightbox { position:fixed; inset:0; z-index:100; background:rgba(4,8,16,0.94); display:grid; place-items:center; padding:1rem; }
     #lightbox[hidden] { display:none; }
     #lightbox img { max-width:100%; max-height:92vh; border-radius:12px; }
@@ -218,6 +230,7 @@
           </div>
           <div id="illustrationWrap">
             <img id="chakraIllustration" src="./chakras-persona.jpg" alt="Chakras en Persona" loading="lazy" />
+            <div id="chakraHighlight" aria-hidden="true"></div>
           </div>
           <p id="illustrationCaption" style="font-size:0.82rem; color:var(--muted); margin:0.6rem 0 0;"></p>
         </div>
@@ -300,6 +313,36 @@
       Caballo: 'Chakras en los caballos: eje horizontal y Braquial en la cruz.',
       Ave: 'Chakras en las aves: eje vertical corto y centros alares.',
       Testigo: 'Plantilla de radiestesia para diagnóstico a distancia.'
+    };
+
+    // Coordenadas (%) del aro dorado sobre cada ilustración .jpg
+    const SUBJECT_OVERLAYS = {
+      Persona: [
+        { x: 50, y: 63 }, { x: 50, y: 57 }, { x: 50, y: 50 }, { x: 50, y: 44 },
+        { x: 50, y: 37 }, { x: 50, y: 31 }, { x: 50, y: 25 }
+      ],
+      Perro: [
+        { x: 44, y: 50 }, { x: 73, y: 58 }, { x: 64, y: 52 }, { x: 54, y: 52 },
+        { x: 42, y: 48 }, { x: 32, y: 42 }, { x: 30, y: 35 }, { x: 31, y: 27 },
+        { x: 46, y: 82 }
+      ],
+      Gato: [
+        { x: 44, y: 50 }, { x: 75, y: 55 }, { x: 66, y: 52 }, { x: 54, y: 52 },
+        { x: 44, y: 48 }, { x: 34, y: 42 }, { x: 33, y: 35 }, { x: 34, y: 27 },
+        { x: 46, y: 84 }
+      ],
+      Caballo: [
+        { x: 37, y: 52 }, { x: 70, y: 50 }, { x: 62, y: 48 }, { x: 52, y: 52 },
+        { x: 45, y: 48 }, { x: 34, y: 44 }, { x: 27, y: 32 }, { x: 28, y: 25 },
+        { x: 60, y: 86 }
+      ],
+      Ave: [
+        { x: 58, y: 68 }, { x: 56, y: 62 }, { x: 54, y: 53 }, { x: 51, y: 46 },
+        { x: 47, y: 40 }, { x: 43, y: 31 }, { x: 43, y: 24 }, { x: 64, y: 48 }
+      ],
+      Testigo: [
+        { x: 28, y: 38 }, { x: 50, y: 52 }, { x: 22, y: 78 }, { x: 78, y: 78 }
+      ]
     };
 
     const TYPE_COLORS = { vertical:'#6FA67C', horizontal:'#E0896A', braquial:'#D4AF5F', bud:'#6B9E78', alar:'#7FB8D4' };
@@ -393,6 +436,7 @@
       if(cap) cap.textContent = SUBJECT_CAPTIONS[subj] || '';
       renderChakraMap();
       renderChakras();
+      updateHighlight();
     }
 
     function getSilhouette(species){
@@ -419,7 +463,20 @@
 
     function selectChakra(idx){
       const list = chakrasBySubject[state.subject] || []; if(!list[idx]) return;
-      state.selectedChakraIndex = idx; renderChakraMap(); renderChakras();
+      state.selectedChakraIndex = idx;
+      renderChakraMap();
+      renderChakras();
+      updateHighlight();
+    }
+
+    function updateHighlight(){
+      const hl = document.getElementById('chakraHighlight'); if(!hl) return;
+      const overlays = SUBJECT_OVERLAYS[state.subject] || [];
+      const current = overlays[state.selectedChakraIndex];
+      if(!current){ hl.style.opacity = '0'; return; }
+      hl.style.left = current.x + '%';
+      hl.style.top = current.y + '%';
+      hl.style.opacity = '1';
     }
 
     function renderChakras(){
