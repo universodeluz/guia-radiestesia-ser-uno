@@ -7,7 +7,6 @@
   <meta name="description" content="Guía práctica de radiestesia para personas, perros, gatos, caballos y aves: efecto ideomotor, Chakra Braquial, Bud Chakras y bitácora." />
   <meta name="theme-color" content="#0A1628" />
   <link rel="canonical" href="https://universodeluz.github.io/guia-radiestesia-ser-uno/" />
-
   <meta property="og:title" content="Guía práctica e ilustrada de radiestesia · Ser Uno" />
   <meta property="og:site_name" content="Radiestesia · Ser Uno" />
   <meta property="og:description" content="Péndulo y mapa energético en personas y animales. Práctica ciega anti-sesgo, bitácora y simuladores." />
@@ -17,160 +16,105 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="es_ES" />
-
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Guía práctica e ilustrada de radiestesia · Ser Uno" />
   <meta name="twitter:description" content="Péndulo y mapa energético en personas y animales." />
   <meta name="twitter:image" content="https://universodeluz.github.io/guia-radiestesia-ser-uno/og-image.png" />
-
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
 
   <style>
     :root {
-      --bg: #FAF7F2; --bg-2: #F3EFE6;
-      --surface: rgba(255,255,255,0.86); --surface-alt: rgba(243,239,230,0.82);
-      --border: rgba(184,142,68,0.32); --border-strong: rgba(184,142,68,0.55);
-      --ink: #1F2623; --ink-soft: #3A423D; --muted: #5E6A63;
-      --sage: #3A5A40; --sage-soft: rgba(58,90,64,0.12);
-      --brass: #B88E44; --brass-bright: #D4AF5F; --brass-soft: #F7F1E3;
-      --terracotta: #C27A5A; --terracotta-soft: #F9ECE6; --cyan: #5B7FA6;
-      --radius: 18px; --radius-sm: 12px;
-      --shadow: 0 14px 34px rgba(15,23,30,0.10);
-      --shadow-strong: 0 22px 48px rgba(15,23,30,0.16);
+      --bg:#FAF7F2; --surface:rgba(255,255,255,0.86); --surface-alt:rgba(243,239,230,0.82);
+      --border:rgba(184,142,68,0.32); --border-strong:rgba(184,142,68,0.55);
+      --ink:#1F2623; --muted:#5E6A63; --sage:#3A5A40; --sage-soft:rgba(58,90,64,0.12);
+      --brass:#B88E44; --brass-bright:#D4AF5F; --brass-soft:#F7F1E3;
+      --terracotta:#C27A5A; --terracotta-soft:#F9ECE6; --radius:18px; --radius-sm:12px;
+      --shadow:0 14px 34px rgba(15,23,30,0.10);
     }
     body.cosmos-mode {
-      --bg: #0A1628; --bg-2: #0F1E36;
-      --surface: rgba(16,28,46,0.72); --surface-alt: rgba(22,36,58,0.68);
-      --border: rgba(212,175,95,0.30); --border-strong: rgba(212,175,95,0.55);
-      --ink: #F4F1EA; --ink-soft: #D8DEE6; --muted: #9FB0C0;
-      --sage: #6FA67C; --sage-soft: rgba(111,166,124,0.16);
-      --brass: #D4AF5F; --brass-bright: #F4D89B; --brass-soft: rgba(212,175,95,0.14);
-      --terracotta: #E0896A; --terracotta-soft: rgba(224,137,106,0.14);
-      --cyan: #7FB8D4;
-      --shadow: 0 18px 42px rgba(0,0,0,0.45);
-      --shadow-strong: 0 26px 60px rgba(0,0,0,0.55);
+      --bg:#0A1628; --surface:rgba(16,28,46,0.72); --surface-alt:rgba(22,36,58,0.68);
+      --border:rgba(212,175,95,0.30); --border-strong:rgba(212,175,95,0.55);
+      --ink:#F4F1EA; --muted:#9FB0C0; --sage:#6FA67C; --sage-soft:rgba(111,166,124,0.16);
+      --brass:#D4AF5F; --brass-bright:#F4D89B; --brass-soft:rgba(212,175,95,0.14);
+      --terracotta:#E0896A; --terracotta-soft:rgba(224,137,106,0.14);
+      --shadow:0 18px 42px rgba(0,0,0,0.45);
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0; background: var(--bg); color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      font-size: 1.02rem; line-height: 1.65;
-      transition: background 0.35s ease, color 0.35s ease;
-    }
-    #cosmos-bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-    header.hero, nav.sticky-nav, main.wrap, footer.site-footer { position: relative; z-index: 1; }
-    h1,h2,h3 { font-family: Georgia, "Times New Roman", serif; letter-spacing: -0.015em; }
-    h2 { font-size: clamp(1.35rem, 2.4vw, 1.75rem); }
-    h3 { font-size: 1.12rem; }
-
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; font-size:1.02rem; line-height:1.65; }
+    #cosmos-bg { position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
+    header.hero, nav.sticky-nav, main.wrap, footer.site-footer { position:relative; z-index:1; }
+    h1,h2,h3 { font-family:Georgia,"Times New Roman",serif; }
+    h2 { font-size:clamp(1.35rem,2.4vw,1.75rem); }
     header.hero {
-      background:
-        radial-gradient(1200px 400px at 10% -10%, rgba(212,175,95,0.18), transparent 60%),
-        radial-gradient(900px 400px at 90% 0%, rgba(127,184,212,0.14), transparent 60%),
-        linear-gradient(135deg, rgba(30,50,40,0.92) 0%, rgba(38,62,48,0.88) 50%, rgba(70,60,40,0.90) 100%);
-      color: #FAF7F2; padding: 2.4rem 1.5rem 2rem;
-      border-bottom: 3px solid var(--brass); backdrop-filter: blur(10px);
+      background:linear-gradient(135deg,rgba(30,50,40,0.92) 0%,rgba(38,62,48,0.88) 50%,rgba(70,60,40,0.90) 100%);
+      color:#FAF7F2; padding:2.4rem 1.5rem 2rem; border-bottom:3px solid var(--brass);
     }
-    body.cosmos-mode header.hero {
-      background:
-        radial-gradient(1200px 500px at 15% -20%, rgba(212,175,95,0.22), transparent 60%),
-        radial-gradient(900px 500px at 85% 0%, rgba(127,184,212,0.18), transparent 60%),
-        linear-gradient(135deg, rgba(10,22,40,0.92) 0%, rgba(16,32,54,0.90) 55%, rgba(28,40,60,0.92) 100%);
-    }
-    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 1.25rem; }
-    .hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 0.9rem; }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.14em;
-      background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.18);
-      padding: 0.4rem 0.85rem; border-radius: 999px; color: #F4D89B;
-    }
-    .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--brass-bright); box-shadow: 0 0 10px var(--brass-bright); }
-    header.hero h1 {
-      margin: 0 0 0.6rem; font-size: clamp(1.9rem, 4.2vw, 3.1rem); line-height: 1.08;
-      background: linear-gradient(180deg, #FFFFFF 0%, #F4D89B 100%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    header.hero p.lead { max-width: 760px; margin: 0 0 1.5rem; color: rgba(244,241,234,0.86); font-size: 1.05rem; }
-    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.85rem; }
-    .kpi { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16); border-radius: 14px; padding: 0.9rem 1rem; backdrop-filter: blur(8px); }
-    .kpi strong { display: block; font-size: 1.35rem; color: var(--brass-bright); font-family: Georgia, serif; }
-    .kpi span { font-size: 0.85rem; color: rgba(244,241,234,0.78); }
-
-    nav.sticky-nav { position: sticky; top: 0; z-index: 40; background: var(--surface); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
-    nav.sticky-nav .wrap { display: flex; gap: 0.3rem; overflow-x: auto; padding-top: 0.55rem; padding-bottom: 0.55rem; }
-    nav.sticky-nav a { text-decoration: none; color: var(--ink-soft); font-size: 0.85rem; font-weight: 500; padding: 0.45rem 0.85rem; border-radius: 999px; white-space: nowrap; border: 1px solid transparent; }
-    nav.sticky-nav a:hover { background: var(--sage-soft); color: var(--ink); }
-    nav.sticky-nav a.active { background: var(--sage); color: #fff; border-color: var(--brass-bright); }
-
-    main .wrap { padding-top: 2rem; padding-bottom: 3rem; display: grid; gap: 1.8rem; }
-    section.card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 1.7rem; box-shadow: var(--shadow);
-      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-    }
-    .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.85rem; margin-bottom: 1.3rem; }
-    .sec-head h2 { margin: 0; color: var(--sage); }
-    body.cosmos-mode .sec-head h2 { color: var(--brass-bright); }
-    .sec-tag { font-size: 0.76rem; color: var(--brass); font-weight: 700; text-transform: uppercase; letter-spacing: 0.10em; padding: 0.28rem 0.7rem; border-radius: 999px; background: var(--brass-soft); border: 1px solid var(--border); }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
-    .box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1.1rem; }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.7rem 0; align-items: center; }
-
-    button { cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--ink); padding: 0.55rem 0.95rem; border-radius: 10px; font-size: 0.88rem; font-weight: 600; font-family: inherit; }
-    button:hover { border-color: var(--brass); background: var(--brass-soft); }
-    button.primary { background: var(--sage); color: #fff; border-color: var(--sage); }
-    button.brass { background: var(--brass); color: #1a1408; border-color: var(--brass); }
-    button.ghost { background: transparent; border-color: transparent; color: var(--muted); }
-    button.active-pill { background: var(--sage); color: #fff; border-color: var(--brass-bright); box-shadow: 0 0 0 2px var(--sage-soft); }
-    body.cosmos-mode button.active-pill { background: var(--brass); color: #0A1628; border-color: var(--brass-bright); font-weight: 700; }
-
-    .chakra-strip { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.9rem 0; }
-    .chakra-pill { padding: 0.45rem 0.8rem; border-radius: 999px; font-size: 0.84rem; background: var(--surface); color: var(--ink); border: 1px solid var(--border); }
-    .chakra-pill.active { background: var(--sage); color: #FAF7F2; border-color: var(--brass-bright); }
-    body.cosmos-mode .chakra-pill.active { background: var(--brass); color: #0A1628; border-color: var(--brass-bright); font-weight: 700; }
-
-    #chakraDetail { background: var(--surface); border: 1px solid var(--border-strong); box-shadow: var(--shadow); border-radius: var(--radius-sm); padding: 1.2rem; }
-    #chakraMapWrap { background: linear-gradient(180deg, rgba(10,22,40,0.85) 0%, rgba(16,32,54,0.85) 100%); border: 1px solid var(--border); border-radius: 14px; padding: 0.6rem; position: relative; overflow: hidden; }
-    body:not(.cosmos-mode) #chakraMapWrap { background: linear-gradient(180deg, #FBF8F1 0%, #F3EFE6 100%); }
-    .chakra-point { cursor: pointer; outline: none; }
-    #chakraMap text { pointer-events: none; font-weight: 600; }
-    .legend { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 0.8rem; font-size: 0.8rem; }
-    .legend span { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--ink-soft); }
-    .legend i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
-
-    .log-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin-bottom: 0.7rem; padding: 0.6rem 0.75rem; border-radius: 12px; background: var(--surface-alt); border: 1px solid var(--border); }
-    .log-filter-btn { padding: 0.36rem 0.75rem; border-radius: 999px; font-size: 0.82rem; }
-    .log-filter-btn.active { background: var(--sage); color: #FAF7F2; border-color: var(--brass-bright); }
-    body.cosmos-mode .log-filter-btn.active { background: var(--brass); color: #0A1628; border-color: var(--brass-bright); }
-    .log-filter-count { margin-left: auto; font-size: 0.8rem; color: var(--muted); font-weight: 700; }
-    .log-box { background: rgba(8,16,30,0.92); color: #E8EEF6; border: 1px solid rgba(212,175,95,0.35); border-radius: 12px; padding: 1rem 1.1rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.84rem; max-height: 260px; overflow: auto; white-space: pre-wrap; }
-    .blind-badge { display: inline-block; padding: 0.28rem 0.7rem; border-radius: 999px; background: var(--brass-soft); color: var(--brass); border: 1px solid var(--border-strong); font-weight: 700; font-size: 0.82rem; }
-
-    #illustrationWrap { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 0.5rem; }
-    #illustrationWrap img { width: 100%; height: auto; display: block; border-radius: 10px; }
-
-    #lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(4,8,16,0.94); display: grid; place-items: center; padding: 1rem; }
-    #lightbox[hidden] { display: none; }
-    #lightbox img { max-width: 100%; max-height: 92vh; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.7); }
-    #lightboxClose { position: absolute; top: 1rem; right: 1rem; background: var(--brass-bright); color: #0A1628; border: none; border-radius: 999px; padding: 0.6rem 1.1rem; font-weight: 800; cursor: pointer; }
-
-    .nota-etica { background: var(--terracotta-soft); border-left: 4px solid var(--terracotta); padding: 0.9rem 1.1rem; border-radius: 10px; font-size: 0.9rem; color: var(--ink-soft); margin-top: 1rem; }
-    .checklist-item { display: flex; gap: 0.65rem; align-items: flex-start; padding: 0.65rem 0.8rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); margin-bottom: 0.5rem; }
-    .checklist-item input { margin-top: 0.25rem; accent-color: var(--sage); width: 16px; height: 16px; }
-
-    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-    th, td { border: 1px solid var(--border); padding: 0.7rem 0.8rem; text-align: left; vertical-align: top; }
-    th { background: var(--sage-soft); color: var(--sage); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; }
-
-    footer.site-footer { background: var(--surface); border-top: 1px solid var(--border); padding: 1.6rem 1.25rem; margin-top: 1rem; }
-    footer.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; font-size: 0.86rem; color: var(--muted); }
-    footer.site-footer a { color: var(--brass); text-decoration: none; }
+    body.cosmos-mode header.hero { background:linear-gradient(135deg,rgba(10,22,40,0.92) 0%,rgba(16,32,54,0.90) 55%,rgba(28,40,60,0.92) 100%); }
+    .wrap { max-width:1140px; margin:0 auto; padding:0 1.25rem; }
+    .hero-top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:0.9rem; }
+    .eyebrow { display:inline-flex; align-items:center; gap:0.5rem; font-size:0.74rem; text-transform:uppercase; letter-spacing:0.14em; background:rgba(255,255,255,0.10); border:1px solid rgba(255,255,255,0.18); padding:0.4rem 0.85rem; border-radius:999px; color:#F4D89B; }
+    header.hero h1 { margin:0 0 0.6rem; font-size:clamp(1.9rem,4.2vw,3.1rem); line-height:1.08; background:linear-gradient(180deg,#FFFFFF 0%,#F4D89B 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    header.hero p.lead { max-width:760px; margin:0 0 1.5rem; color:rgba(244,241,234,0.86); font-size:1.05rem; }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:0.85rem; }
+    .kpi { background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.16); border-radius:14px; padding:0.9rem 1rem; }
+    .kpi strong { display:block; font-size:1.35rem; color:var(--brass-bright); font-family:Georgia,serif; }
+    .kpi span { font-size:0.85rem; color:rgba(244,241,234,0.78); }
+    nav.sticky-nav { position:sticky; top:0; z-index:40; background:var(--surface); backdrop-filter:blur(14px); border-bottom:1px solid var(--border); }
+    nav.sticky-nav .wrap { display:flex; gap:0.3rem; overflow-x:auto; padding:0.55rem 1.25rem; }
+    nav.sticky-nav a { text-decoration:none; color:var(--ink); font-size:0.85rem; font-weight:500; padding:0.45rem 0.85rem; border-radius:999px; white-space:nowrap; }
+    nav.sticky-nav a:hover { background:var(--sage-soft); }
+    main .wrap { padding-top:2rem; padding-bottom:3rem; display:grid; gap:1.8rem; }
+    section.card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:1.7rem; box-shadow:var(--shadow); backdrop-filter:blur(6px); }
+    .sec-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:0.5rem; border-bottom:1px solid var(--border); padding-bottom:0.85rem; margin-bottom:1.3rem; }
+    .sec-head h2 { margin:0; color:var(--sage); }
+    body.cosmos-mode .sec-head h2 { color:var(--brass-bright); }
+    .sec-tag { font-size:0.76rem; color:var(--brass); font-weight:700; text-transform:uppercase; letter-spacing:0.10em; padding:0.28rem 0.7rem; border-radius:999px; background:var(--brass-soft); border:1px solid var(--border); }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.2rem; }
+    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:1rem; }
+    .box { background:var(--surface-alt); border:1px solid var(--border); border-radius:var(--radius-sm); padding:1.1rem; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:0.5rem; margin:0.7rem 0; align-items:center; }
+    button { cursor:pointer; border:1px solid var(--border); background:var(--surface); color:var(--ink); padding:0.55rem 0.95rem; border-radius:10px; font-size:0.88rem; font-weight:600; font-family:inherit; }
+    button.primary { background:var(--sage); color:#fff; border-color:var(--sage); }
+    button.brass { background:var(--brass); color:#1a1408; border-color:var(--brass); }
+    button.ghost { background:transparent; border-color:transparent; color:var(--muted); }
+    button.active-pill { background:var(--sage); color:#fff; border-color:var(--brass-bright); }
+    body.cosmos-mode button.active-pill { background:var(--brass); color:#0A1628; border-color:var(--brass-bright); font-weight:700; }
+    .chakra-strip { display:flex; flex-wrap:wrap; gap:0.5rem; margin:0.9rem 0; }
+    .chakra-pill { padding:0.45rem 0.8rem; border-radius:999px; font-size:0.84rem; background:var(--surface); color:var(--ink); border:1px solid var(--border); }
+    .chakra-pill.active { background:var(--sage); color:#FAF7F2; border-color:var(--brass-bright); }
+    body.cosmos-mode .chakra-pill.active { background:var(--brass); color:#0A1628; border-color:var(--brass-bright); font-weight:700; }
+    #chakraDetail { background:var(--surface); border:1px solid var(--border-strong); border-radius:var(--radius-sm); padding:1.2rem; }
+    #chakraMapWrap { background:linear-gradient(180deg,rgba(10,22,40,0.85) 0%,rgba(16,32,54,0.85) 100%); border:1px solid var(--border); border-radius:14px; padding:0.6rem; }
+    body:not(.cosmos-mode) #chakraMapWrap { background:linear-gradient(180deg,#FBF8F1 0%,#F3EFE6 100%); }
+    .chakra-point { cursor:pointer; }
+    #chakraMap text { pointer-events:none; font-weight:600; }
+    .legend { display:flex; flex-wrap:wrap; gap:0.9rem; margin-top:0.8rem; font-size:0.8rem; }
+    .legend span { display:inline-flex; align-items:center; gap:0.35rem; }
+    .legend i { width:12px; height:12px; border-radius:50%; display:inline-block; }
+    .log-toolbar { display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:0.7rem; padding:0.6rem 0.75rem; border-radius:12px; background:var(--surface-alt); border:1px solid var(--border); }
+    .log-filter-btn { padding:0.36rem 0.75rem; border-radius:999px; font-size:0.82rem; }
+    .log-filter-btn.active { background:var(--sage); color:#FAF7F2; }
+    body.cosmos-mode .log-filter-btn.active { background:var(--brass); color:#0A1628; }
+    .log-filter-count { margin-left:auto; font-size:0.8rem; color:var(--muted); font-weight:700; }
+    .log-box { background:rgba(8,16,30,0.92); color:#E8EEF6; border:1px solid rgba(212,175,95,0.35); border-radius:12px; padding:1rem 1.1rem; font-family:ui-monospace,Menlo,monospace; font-size:0.84rem; max-height:260px; overflow:auto; white-space:pre-wrap; }
+    .blind-badge { display:inline-block; padding:0.28rem 0.7rem; border-radius:999px; background:var(--brass-soft); color:var(--brass); border:1px solid var(--border-strong); font-weight:700; font-size:0.82rem; }
+    .nota-etica { background:var(--terracotta-soft); border-left:4px solid var(--terracotta); padding:0.9rem 1.1rem; border-radius:10px; font-size:0.9rem; margin-top:1rem; }
+    #illustrationWrap { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:0.5rem; }
+    #illustrationWrap img { width:100%; height:auto; display:block; border-radius:10px; }
+    #lightbox { position:fixed; inset:0; z-index:100; background:rgba(4,8,16,0.94); display:grid; place-items:center; padding:1rem; }
+    #lightbox[hidden] { display:none; }
+    #lightbox img { max-width:100%; max-height:92vh; border-radius:12px; }
+    #lightboxClose { position:absolute; top:1rem; right:1rem; background:var(--brass-bright); color:#0A1628; border:none; border-radius:999px; padding:0.6rem 1.1rem; font-weight:800; cursor:pointer; }
+    .checklist-item { display:flex; gap:0.65rem; align-items:flex-start; padding:0.65rem 0.8rem; border:1px solid var(--border); border-radius:10px; background:var(--surface); margin-bottom:0.5rem; }
+    .checklist-item input { margin-top:0.25rem; accent-color:var(--sage); }
+    table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+    th,td { border:1px solid var(--border); padding:0.7rem 0.8rem; text-align:left; vertical-align:top; }
+    th { background:var(--sage-soft); color:var(--sage); font-size:0.82rem; text-transform:uppercase; }
+    footer.site-footer { background:var(--surface); border-top:1px solid var(--border); padding:1.6rem 1.25rem; margin-top:1rem; }
+    footer.site-footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; font-size:0.86rem; color:var(--muted); }
   </style>
 </head>
 <body class="cosmos-mode">
@@ -240,7 +184,7 @@
 
     <section id="chakras" class="card">
       <div class="sec-head"><h2>06 · Chakras comparados · Personas y Animales</h2><span class="sec-tag">Vertical · Horizontal · Braquial · Bud · Alar</span></div>
-      <div class="btn-row" id="speciesTabs" role="tablist">
+      <div class="btn-row" id="speciesTabs">
         <button type="button" class="active-pill" data-species="Persona" onclick="setSubject('Persona', this)">Persona</button>
         <button type="button" data-species="Perro" onclick="setSubject('Perro', this)">Perro</button>
         <button type="button" data-species="Gato" onclick="setSubject('Gato', this)">Gato</button>
@@ -251,12 +195,12 @@
 
       <div class="grid-2" style="align-items:start;">
         <div class="box" style="padding:1rem;">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.6rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem;">
             <h3 style="margin:0;">Mapa de ubicación</h3>
             <span id="mapSpeciesLabel" class="blind-badge">Persona</span>
           </div>
           <div id="chakraMapWrap">
-            <svg id="chakraMap" viewBox="0 0 300 420" width="100%" height="380" role="img" aria-label="Mapa de chakras"></svg>
+            <svg id="chakraMap" viewBox="0 0 300 420" width="100%" height="380" aria-label="Mapa de chakras"></svg>
           </div>
           <div class="legend">
             <span><i style="background:#6FA67C;"></i> Vertical</span>
@@ -268,12 +212,12 @@
         </div>
 
         <div class="box" style="padding:1rem;">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.6rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem;">
             <h3 style="margin:0;">Ilustración de referencia</h3>
             <button type="button" class="brass" onclick="openLightbox()">Ampliar</button>
           </div>
           <div id="illustrationWrap">
-            <img id="chakraIllustration" src="./chakras-persona.jpg" alt="Ubicación de los chakras en Persona" loading="lazy" />
+            <img id="chakraIllustration" src="./chakras-persona.jpg" alt="Chakras en Persona" loading="lazy" />
           </div>
           <p id="illustrationCaption" style="font-size:0.82rem; color:var(--muted); margin:0.6rem 0 0;"></p>
         </div>
@@ -427,46 +371,45 @@
       logs:[]
     };
 
-    function locale() { return navigator.language || 'es'; }
-    function escapeAttr(s) { return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+    function locale(){ return navigator.language || 'es'; }
+    function escapeAttr(s){ return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
 
-    function toggleCosmosMode() {
+    function toggleCosmosMode(){
       const active = document.body.classList.toggle('cosmos-mode');
-      try { localStorage.setItem(THEME_KEY, active ? 'cosmos' : 'light'); } catch {}
+      try{ localStorage.setItem(THEME_KEY, active?'cosmos':'light'); }catch{}
       const btn = document.getElementById('toggleCosmosBtn');
-      if (btn) btn.textContent = active ? 'Cambiar a Pergamino Claro' : 'Cambiar a Modo Estelar';
+      if(btn) btn.textContent = active?'Cambiar a Pergamino Claro':'Cambiar a Modo Estelar';
     }
 
-    function setSubject(subj, btn) {
+    function setSubject(subj, btn){
       state.subject = subj;
       state.selectedChakraIndex = 0;
       document.querySelectorAll('#speciesTabs button').forEach(b => b.classList.toggle('active-pill', b.dataset.species === subj));
       const label = document.getElementById('mapSpeciesLabel');
-      if (label) label.textContent = subj;
+      if(label) label.textContent = subj;
       const img = document.getElementById('chakraIllustration');
-      if (img) { img.src = SUBJECT_IMAGES[subj] || SUBJECT_IMAGES.Persona; img.alt = 'Chakras en ' + subj; }
+      if(img){ img.src = SUBJECT_IMAGES[subj] || SUBJECT_IMAGES.Persona; img.alt = 'Chakras en ' + subj; }
       const cap = document.getElementById('illustrationCaption');
-      if (cap) cap.textContent = SUBJECT_CAPTIONS[subj] || '';
+      if(cap) cap.textContent = SUBJECT_CAPTIONS[subj] || '';
       renderChakraMap();
       renderChakras();
     }
 
-    function getSilhouette(species) {
+    function getSilhouette(species){
       const stroke='rgba(212,175,95,0.55)', fill='rgba(111,166,124,0.08)';
       const base=`fill="${fill}" stroke="${stroke}" stroke-width="2"`;
-      if (species==='Persona') return `<circle cx="150" cy="120" r="28" ${base}/><path d="M150 148 L150 260 M120 190 L180 190 M150 260 L130 380 M150 260 L170 380" ${base} fill="none" stroke-linecap="round"/>`;
-      if (species==='Perro') return `<path d="M70 260 Q120 200 200 210 Q250 215 270 190 Q285 175 265 165 Q240 150 210 170 Q160 200 100 230 Q75 245 70 260 Z" ${base}/><path d="M120 250 L120 330 M180 250 L180 330" ${base} fill="none" stroke-linecap="round"/>`;
-      if (species==='Gato') return `<path d="M80 270 Q120 215 190 220 Q240 225 260 200 Q275 185 258 175 Q235 160 205 180 Q160 205 105 235 Q85 250 80 270 Z" ${base}/><path d="M120 260 L120 330 M180 260 L180 330" ${base} fill="none" stroke-linecap="round"/>`;
-      if (species==='Caballo') return `<path d="M65 245 Q120 190 200 205 Q255 210 285 175 Q300 160 280 150 Q255 140 225 165 Q165 195 100 220 Q75 230 65 245 Z" ${base}/><path d="M110 245 L110 340 M170 245 L170 340 M230 230 L230 320" ${base} fill="none" stroke-linecap="round"/>`;
-      if (species==='Ave') return `<ellipse cx="150" cy="220" rx="45" ry="70" ${base}/><circle cx="150" cy="135" r="22" ${base}/>`;
+      if(species==='Persona') return `<circle cx="150" cy="120" r="28" ${base}/><path d="M150 148 L150 260 M120 190 L180 190 M150 260 L130 380 M150 260 L170 380" ${base} fill="none" stroke-linecap="round"/>`;
+      if(species==='Perro') return `<path d="M70 260 Q120 200 200 210 Q250 215 270 190 Q285 175 265 165 Q240 150 210 170 Q160 200 100 230 Q75 245 70 260 Z" ${base}/><path d="M120 250 L120 330 M180 250 L180 330" ${base} fill="none" stroke-linecap="round"/>`;
+      if(species==='Gato') return `<path d="M80 270 Q120 215 190 220 Q240 225 260 200 Q275 185 258 175 Q235 160 205 180 Q160 205 105 235 Q85 250 80 270 Z" ${base}/><path d="M120 260 L120 330 M180 260 L180 330" ${base} fill="none" stroke-linecap="round"/>`;
+      if(species==='Caballo') return `<path d="M65 245 Q120 190 200 205 Q255 210 285 175 Q300 160 280 150 Q255 140 225 165 Q165 195 100 220 Q75 230 65 245 Z" ${base}/><path d="M110 245 L110 340 M170 245 L170 340 M230 230 L230 320" ${base} fill="none" stroke-linecap="round"/>`;
+      if(species==='Ave') return `<ellipse cx="150" cy="220" rx="45" ry="70" ${base}/><circle cx="150" cy="135" r="22" ${base}/>`;
       return `<rect x="90" y="140" width="120" height="160" rx="12" ${base}/>`;
     }
 
-    function renderChakraMap() {
-      const svg = document.getElementById('chakraMap');
-      if (!svg) return;
+    function renderChakraMap(){
+      const svg = document.getElementById('chakraMap'); if(!svg) return;
       const list = chakrasBySubject[state.subject] || [];
-      const points = list.map((c, idx) => {
+      const points = list.map((c,idx)=>{
         const color = TYPE_COLORS[c.type] || '#6FA67C';
         const r = idx === state.selectedChakraIndex ? 11 : 8;
         return `<g class="chakra-point" tabindex="0" role="button" onclick="selectChakra(${idx})"><circle cx="${c.x}" cy="${c.y}" r="${r}" fill="${color}" stroke="#FAF7F2" stroke-width="2"></circle><text x="${c.x}" y="${c.y-r-6}" text-anchor="middle" font-size="10" fill="currentColor">${escapeAttr(c.name.replace(/^\d+\.\s*/,''))}</text></g>`;
@@ -474,124 +417,102 @@
       svg.innerHTML = getSilhouette(state.subject) + points;
     }
 
-    function selectChakra(idx) {
-      const list = chakrasBySubject[state.subject] || [];
-      if (!list[idx]) return;
-      state.selectedChakraIndex = idx;
-      renderChakraMap();
-      renderChakras();
+    function selectChakra(idx){
+      const list = chakrasBySubject[state.subject] || []; if(!list[idx]) return;
+      state.selectedChakraIndex = idx; renderChakraMap(); renderChakras();
     }
 
-    function renderChakras() {
+    function renderChakras(){
       const list = chakrasBySubject[state.subject] || [];
       const strip = document.getElementById('chakraStrip');
-      if (strip) {
+      if(strip){
         strip.innerHTML = '';
-        list.forEach((item, idx) => {
+        list.forEach((item,idx)=>{
           const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'chakra-pill' + (idx === state.selectedChakraIndex ? ' active' : '');
+          btn.type='button';
+          btn.className = 'chakra-pill' + (idx===state.selectedChakraIndex?' active':'');
           btn.textContent = item.name;
-          btn.onclick = () => selectChakra(idx);
+          btn.onclick = ()=>selectChakra(idx);
           strip.appendChild(btn);
         });
       }
-      const current = list[state.selectedChakraIndex];
-      if (!current) return;
+      const current = list[state.selectedChakraIndex]; if(!current) return;
       const detail = document.getElementById('chakraDetail');
-      if (detail) detail.innerHTML = `<h3>${escapeAttr(current.name)} · ${escapeAttr(state.subject)}</h3><p><strong>Ubicación:</strong> ${escapeAttr(current.zone)}</p><p><strong>Guía:</strong> ${escapeAttr(current.note)}</p>`;
+      if(detail) detail.innerHTML = `<h3>${escapeAttr(current.name)} · ${escapeAttr(state.subject)}</h3><p><strong>Ubicación:</strong> ${escapeAttr(current.zone)}</p><p><strong>Guía:</strong> ${escapeAttr(current.note)}</p>`;
     }
 
-    function openLightbox() {
+    function openLightbox(){
       const src = document.getElementById('chakraIllustration')?.src || './chakras-persona.jpg';
-      const img = document.getElementById('lightboxImg');
-      const lb = document.getElementById('lightbox');
-      if (!lb || !img) return;
-      img.src = src; lb.hidden = false; document.body.style.overflow = 'hidden';
+      const img = document.getElementById('lightboxImg'), lb = document.getElementById('lightbox');
+      if(!lb || !img) return; img.src = src; lb.hidden = false; document.body.style.overflow = 'hidden';
     }
-    function closeLightbox() {
-      const lb = document.getElementById('lightbox');
-      if (!lb) return;
+    function closeLightbox(){
+      const lb = document.getElementById('lightbox'); if(!lb) return;
       lb.hidden = true; document.body.style.overflow = '';
     }
 
-    function loadGroupedLogs() {
-      try {
-        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-        const g = {}; CATEGORIES.forEach(c => g[c] = Array.isArray(raw[c]) ? raw[c] : []);
-        return g;
-      } catch { const g={}; CATEGORIES.forEach(c=>g[c]=[]); return g; }
+    function loadGroupedLogs(){
+      try{ const raw = JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}'); const g={}; CATEGORIES.forEach(c=>g[c]=Array.isArray(raw[c])?raw[c]:[]); return g; }
+      catch{ const g={}; CATEGORIES.forEach(c=>g[c]=[]); return g; }
     }
-    function saveGroupedLogs(g) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(g)); } catch {} }
-    function syncLogsFromStorage() {
+    function saveGroupedLogs(g){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(g)); }catch{} }
+    function syncLogsFromStorage(){
       const g = loadGroupedLogs();
-      state.logs = CATEGORIES.flatMap(c => g[c].map(e => ({...e, categoria:e.categoria||c})))
-        .sort((a,b)=>(b.tsEpoch||0)-(a.tsEpoch||0));
+      state.logs = CATEGORIES.flatMap(c=>g[c].map(e=>({...e,categoria:e.categoria||c}))).sort((a,b)=>(b.tsEpoch||0)-(a.tsEpoch||0));
     }
-    function renderLog() {
-      const box = document.getElementById('sessionLog');
-      const counter = document.getElementById('logFilterCount');
-      if (!box) return;
-      const filtered = state.logFilter==='Todos' ? state.logs : state.logs.filter(l => l.categoria === state.logFilter);
-      if (counter) counter.textContent = `${filtered.length} registros`;
-      box.textContent = filtered.length
-        ? filtered.map(l => `[${l.fecha||''} ${l.hora||''}] ${l.sujeto||''} | ${l.centro||''} -> ${l.lectura||''}`).join('\n')
-        : 'Bitácora lista. Registra una lectura para comenzar.';
+    function renderLog(){
+      const box = document.getElementById('sessionLog'), counter = document.getElementById('logFilterCount'); if(!box) return;
+      const filtered = state.logFilter==='Todos'? state.logs : state.logs.filter(l=>l.categoria===state.logFilter);
+      if(counter) counter.textContent = `${filtered.length} registros`;
+      box.textContent = filtered.length ? filtered.map(l=>`[${l.fecha||''} ${l.hora||''}] ${l.sujeto||''} | ${l.centro||''} -> ${l.lectura||''}`).join('\n') : 'Bitácora lista. Registra una lectura para comenzar.';
     }
-    function logChakra(reading) {
-      const rawName = (document.getElementById('subjectName')?.value || '').trim();
-      if (rawName.length < 2) return;
+    function logChakra(reading){
+      const rawName = (document.getElementById('subjectName')?.value||'').trim(); if(rawName.length<2) return;
       const current = chakrasBySubject[state.subject][state.selectedChakraIndex];
       const now = new Date();
-      const categoria = CATEGORIES.includes(state.subject) ? state.subject : 'Testigo';
+      const categoria = CATEGORIES.includes(state.subject)? state.subject : 'Testigo';
       const entry = { tsEpoch:now.getTime(), hora:now.toLocaleTimeString(locale(),{hour:'2-digit',minute:'2-digit'}), fecha:now.toLocaleDateString(locale()), categoria, sujeto:`${state.subject} (${rawName})`, centro:current.name, lectura:reading };
-      const g = loadGroupedLogs(); g[categoria].unshift(entry);
-      saveGroupedLogs(g); syncLogsFromStorage(); renderLog();
+      const g = loadGroupedLogs(); g[categoria].unshift(entry); saveGroupedLogs(g); syncLogsFromStorage(); renderLog();
     }
-    function setLogFilter(f, btn) {
+    function setLogFilter(f, btn){
       state.logFilter = f;
-      document.querySelectorAll('.log-filter-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
+      document.querySelectorAll('.log-filter-btn').forEach(b=>b.classList.remove('active'));
+      if(btn) btn.classList.add('active');
       renderLog();
     }
-    function clearLog() {
-      if (!window.confirm('¿Borrar toda la bitácora?')) return;
-      const g = loadGroupedLogs(); CATEGORIES.forEach(c => g[c] = []);
+    function clearLog(){
+      if(!window.confirm('¿Borrar toda la bitácora?')) return;
+      const g = loadGroupedLogs(); CATEGORIES.forEach(c=>g[c]=[]);
       saveGroupedLogs(g); syncLogsFromStorage(); renderLog();
     }
-    function exportLog(fmt) {
-      const subset = state.logs;
-      if (!subset.length) return;
-      const content = fmt === 'json' ? JSON.stringify({ registros: subset }, null, 2) : subset.map(l => `- ${l.fecha} ${l.hora} · ${l.sujeto} · ${l.centro}: ${l.lectura}`).join('\n');
-      const blob = new Blob([content], { type:'text/plain;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = `bitacora.${fmt}`; a.click();
-      URL.revokeObjectURL(url);
+    function exportLog(fmt){
+      const subset = state.logs; if(!subset.length) return;
+      const content = fmt==='json'? JSON.stringify({registros:subset},null,2) : subset.map(l=>`- ${l.fecha} ${l.hora} · ${l.sujeto} · ${l.centro}: ${l.lectura}`).join('\n');
+      const blob = new Blob([content],{type:'text/plain;charset=utf-8'});
+      const url = URL.createObjectURL(blob); const a = document.createElement('a');
+      a.href=url; a.download=`bitacora.${fmt}`; a.click(); URL.revokeObjectURL(url);
     }
-    function triggerImportLog() { const i = document.getElementById('importLogFile'); if (!i) return; i.value=''; i.click(); }
-    async function handleImportLogFile(ev) {
-      const file = ev?.target?.files?.[0]; if (!file) return;
-      try {
+    function triggerImportLog(){ const i=document.getElementById('importLogFile'); if(!i) return; i.value=''; i.click(); }
+    async function handleImportLogFile(ev){
+      const file = ev?.target?.files?.[0]; if(!file) return;
+      try{
         const parsed = JSON.parse(await file.text());
-        const incoming = Array.isArray(parsed) ? parsed : (parsed.registros || []);
+        const incoming = Array.isArray(parsed)? parsed : (parsed.registros||[]);
         const g = loadGroupedLogs();
-        incoming.forEach(raw => {
-          const cat = CATEGORIES.includes(raw.categoria) ? raw.categoria : 'Testigo';
-          g[cat].push(raw);
-        });
+        incoming.forEach(raw=>{ const cat = CATEGORIES.includes(raw.categoria)? raw.categoria : 'Testigo'; g[cat].push(raw); });
         saveGroupedLogs(g); syncLogsFromStorage(); renderLog();
         document.getElementById('importLogStatus').textContent = `Importados ${incoming.length}.`;
-      } catch { document.getElementById('importLogStatus').textContent = 'Error al leer JSON.'; }
+      }catch{ document.getElementById('importLogStatus').textContent = 'Error al leer JSON.'; }
     }
 
-    function initChecklist() {
-      const container = document.getElementById('checklistContainer'); if (!container) return;
+    function initChecklist(){
+      const container = document.getElementById('checklistContainer'); if(!container) return;
       const items = ['Ambiente tranquilo','Hidratación previa','Estado mental neutro','3 respiraciones lentas','Intención clara','Péndulo limpio y dedicado'];
       container.innerHTML = items.map((t,i)=>`<label class="checklist-item"><input type="checkbox" onchange="document.getElementById('checklistCount').textContent=document.querySelectorAll('#checklistContainer input:checked').length+' / 6 listos'"><span>${t}</span></label>`).join('');
     }
 
-    (function init() {
-      try { if (localStorage.getItem(THEME_KEY)==='light') document.body.classList.remove('cosmos-mode'); } catch {}
+    (function init(){
+      try{ if(localStorage.getItem(THEME_KEY)==='light') document.body.classList.remove('cosmos-mode'); }catch{}
       initChecklist();
       setSubject('Persona');
       syncLogsFromStorage();
