@@ -1,4 +1,4 @@
-const CACHE = 'radiestesia-ser-uno-v7';
+const CACHE = 'radiestesia-ser-uno-v9';
 const ASSETS = [
   './', './index.html', './manifest.json',
   './og-image.png', './icon-192.png', './icon-512.png',
@@ -6,31 +6,13 @@ const ASSETS = [
   './chakras-caballo.jpg', './chakras-ave.jpg', './chakras-testigo.jpg'
 ];
 
-self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).catch(() => {}));
-  self.skipWaiting();
-});
-
-self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
-  );
-  self.clients.claim();
-});
-
-self.addEventListener('fetch', event => {
-  const { request } = event;
+self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).catch(()=>{})); self.skipWaiting(); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x))))); self.clients.claim(); });
+self.addEventListener('fetch', e => {
+  const { request } = e;
   if (request.method !== 'GET') return;
-  event.respondWith(
-    caches.match(request).then(cached => {
-      const fetchPromise = fetch(request).then(resp => {
-        if (resp && resp.status === 200 && resp.type === 'basic') {
-          const clone = resp.clone();
-          caches.open(CACHE).then(cache => cache.put(request, clone)).catch(() => {});
-        }
-        return resp;
-      }).catch(() => cached);
-      return cached || fetchPromise;
-    })
-  );
+  e.respondWith(caches.match(request).then(c => c || fetch(request).then(r => {
+    if (r && r.status === 200 && r.type === 'basic') { const cl = r.clone(); caches.open(CACHE).then(cc => cc.put(request, cl)).catch(()=>{}); }
+    return r;
+  }).catch(() => c)));
 });
