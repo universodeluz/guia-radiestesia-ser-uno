@@ -721,7 +721,7 @@
             <button type="button" class="brass" onclick="openLightbox()">Ampliar</button>
           </div>
           <div id="illustrationWrap">
-            <img id="chakraIllustration" src="./chakras-persona.jpeg" alt="Ubicación de los chakras en Persona" loading="lazy" />
+            <img id="chakraIllustration" src="./chakras-persona.jpg" alt="Ubicación de los chakras en Persona" loading="lazy" />
             <div id="chakraHighlight" aria-hidden="true"></div>
           </div>
           <p id="illustrationCaption" style="font-size:0.82rem; color:var(--muted); margin:0.6rem 0 0;">
@@ -803,7 +803,7 @@
   <!-- Lightbox -->
   <div id="lightbox" role="dialog" aria-modal="true" aria-label="Ilustración ampliada" hidden>
     <button type="button" id="lightboxClose" onclick="closeLightbox()" aria-label="Cerrar">Cerrar ✕</button>
-    <img id="lightboxImg" src="./chakras-persona.jpeg" alt="Ilustración ampliada" />
+    <img id="lightboxImg" src="./chakras-persona.jpg" alt="Ilustración ampliada" />
   </div>
 
   <script>
@@ -813,12 +813,12 @@
     const CATEGORIES = ['Persona', 'Perro', 'Gato', 'Caballo', 'Ave', 'Testigo'];
 
     const SUBJECT_IMAGES = {
-      Persona: './chakras-persona.jpeg',
-      Perro: './chakras-perro.jpeg',
-      Gato: './chakras-gato.jpeg',
-      Caballo: './chakras-caballo.jpeg',
-      Ave: './chakras-ave.jpeg',
-      Testigo: './chakras-testigo.jpeg'
+      Persona: './chakras-persona.jpg',
+      Perro: './chakras-perro.jpg',
+      Gato: './chakras-gato.jpg',
+      Caballo: './chakras-caballo.jpg',
+      Ave: './chakras-ave.jpg',
+      Testigo: './chakras-testigo.jpg'
     };
 
     const SUBJECT_CAPTIONS = {
@@ -830,7 +830,7 @@
       Testigo: 'Plantilla de radiestesia y radiónica para armonización y diagnóstico a distancia.'
     };
 
-    /* Coordenadas (%) del resaltado sobre la ilustración .jpeg de cada especie */
+    /* Coordenadas (%) del resaltado sobre la ilustración .jpg de cada especie */
     const SUBJECT_OVERLAYS = {
       Persona: [
         { name: '1. Raíz', x: 50, y: 63 },
@@ -1367,7 +1367,7 @@
     }
 
     function openLightbox() {
-      const src = document.getElementById('chakraIllustration')?.src || './chakras-persona.jpeg';
+      const src = document.getElementById('chakraIllustration')?.src || './chakras-persona.jpg';
       const img = document.getElementById('lightboxImg');
       const lb = document.getElementById('lightbox');
       if (!lb || !img) return;
