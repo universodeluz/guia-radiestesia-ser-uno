@@ -1,4 +1,4 @@
-const CACHE = 'radiestesia-ser-uno-v9';
+const CACHE = 'radiestesia-ser-uno-v11';
 const ASSETS = [
   './', './index.html', './manifest.json',
   './og-image.png', './icon-192.png', './icon-512.png',
